@@ -1,0 +1,54 @@
+/* PieceQueue styles */
+
+.queueContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, #1a1a35 0%, #16213e 100%);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3),
+              0 0 0 2px rgba(255, 255, 255, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.queueTitle {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.queue {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  align-items: center;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 768px) {
+  .queueContainer {
+    padding: var(--spacing-md);
+  }
+
+  .queue {
+    gap: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .queueTitle {
+    font-size: 1rem;
+  }
+
+  .queue {
+    flex-wrap: wrap;
+  }
+}

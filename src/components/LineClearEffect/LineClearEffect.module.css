@@ -1,0 +1,118 @@
+/* LineClearEffect - Premium iOS Line Clear Effects */
+
+.effectContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1400;
+  overflow: hidden;
+}
+
+.effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== Sweep Lines ===== */
+.sweepLine {
+  position: absolute;
+  border-radius: 2px;
+  animation: sweepFlash 0.4s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.horizontal {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--color, #00E5FF) 20%,
+    var(--color, #00E5FF) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 15px var(--color, #00E5FF),
+              0 0 30px var(--color, #00E5FF);
+  transform: translateY(-50%);
+}
+
+.vertical {
+  background: linear-gradient(180deg,
+    transparent 0%,
+    var(--color, #00E5FF) 20%,
+    var(--color, #00E5FF) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 15px var(--color, #00E5FF),
+              0 0 30px var(--color, #00E5FF);
+  transform: translateX(-50%);
+}
+
+@keyframes sweepFlash {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(1);
+  }
+}
+
+.vertical.sweepLine {
+  animation-name: sweepFlashVertical;
+}
+
+@keyframes sweepFlashVertical {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+
+/* ===== Particles ===== */
+.particle {
+  position: absolute;
+  width: var(--size, 6px);
+  height: var(--size, 6px);
+  background: radial-gradient(circle, var(--color, #00E5FF), transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--color, #00E5FF),
+              0 0 16px var(--color, #00E5FF);
+  animation: particleBurst var(--duration, 0.5s) ease-out forwards;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+@keyframes particleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + cos(var(--angle)) * var(--distance)),
+      calc(-50% + sin(var(--angle)) * var(--distance))
+    ) scale(0.3);
+  }
+}

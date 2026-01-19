@@ -1,0 +1,70 @@
+/* Cell styles */
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border: 1px solid var(--cell-border);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.empty {
+  background-color: var(--cell-empty);
+  /* Subtle dot pattern for lit grid effect */
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: center;
+}
+
+.filled {
+  /* Neon glow effect - glowing blocks */
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.3),
+    0 0 8px currentColor;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  animation: popIn 0.2s ease-out;
+  filter: brightness(1.1);
+}
+
+/* Removed neonPulse animation for performance */
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.previewValid {
+  background-color: rgba(0, 255, 0, 0.3) !important;
+  border: 2px solid rgba(0, 255, 0, 0.8) !important;
+  box-shadow: 0 0 12px rgba(0, 255, 0, 0.5) !important;
+  filter: brightness(1.2);
+}
+
+.previewInvalid {
+  background-color: rgba(255, 0, 0, 0.3) !important;
+  border: 2px solid rgba(255, 0, 0, 0.8) !important;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.5) !important;
+  animation: shake 0.3s;
+  filter: brightness(1.2);
+}
+
+/* Near-miss hint - subtle yellow glow for almost complete rows/cols */
+.nearMiss {
+  background-color: rgba(255, 255, 0, 0.15) !important;
+  border-color: rgba(255, 255, 0, 0.5) !important;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.4);
+}
+
+/* Removed nearMissGlow animation for performance */
+
+/* Clearing animation */
+.clearing {
+  animation: clearLine 0.3s ease-out forwards;
+}

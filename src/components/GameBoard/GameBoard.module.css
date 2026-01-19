@@ -1,0 +1,109 @@
+/* GameBoard styles - Mobile First */
+
+.gameBoardContainer {
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height for mobile */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: none;
+  overscroll-behavior: none;
+}
+
+.gameContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  position: relative;
+  overflow: hidden;
+  min-height: 0; /* Important for flex shrinking */
+}
+
+.statsRow {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.statValue {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.scoreDisplay {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.adSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 8px;
+  background-color: rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  flex-grow: 0;
+  height: 50px !important;
+  min-height: 50px;
+  max-height: 50px;
+  overflow: hidden;
+}
+
+/* Tablet and larger */
+@media (min-width: 768px) {
+  .gameContent {
+    flex-direction: row;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .adSection {
+    height: 60px !important;
+    min-height: 60px;
+    max-height: 60px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .gameContent {
+    gap: 32px;
+    padding: 24px;
+  }
+}

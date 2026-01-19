@@ -1,0 +1,71 @@
+/* CSS Variables for Block Blast Game */
+
+:root {
+  /* Grid dimensions */
+  --grid-size: 8;
+  --cell-size: 50px;
+  --cell-gap: 2px;
+  --grid-padding: 20px;
+
+  /* Colors - Neon Candy Theme (Bright & Vibrant) */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-tertiary: #0f3460;
+
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d4;
+  --text-accent: #00FFFF;
+
+  --grid-bg: #2a2a40;
+  --cell-empty: #3a3a55;
+  --cell-border: #5a5a7a;
+
+  --preview-valid: rgba(76, 175, 80, 0.3);
+  --preview-invalid: rgba(244, 67, 54, 0.3);
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4);
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Z-index layers */
+  --z-grid: 1;
+  --z-pieces: 10;
+  --z-dragging: 100;
+  --z-modal: 1000;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  :root {
+    --cell-size: 40px;
+    --grid-padding: 16px;
+    --spacing-md: 12px;
+    --spacing-lg: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --cell-size: 35px;
+    --grid-padding: 12px;
+    --spacing-md: 10px;
+    --spacing-lg: 16px;
+  }
+}

@@ -1,0 +1,556 @@
+/* WelcomeScreen - Juicy Casual Style */
+
+/* ===== Base Layout ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  overflow: hidden;
+  /* Vibrant purple-magenta gradient for engagement */
+  background: linear-gradient(
+    160deg,
+    #4C1D95 0%,
+    #7C3AED 25%,
+    #A855F7 50%,
+    #EC4899 75%,
+    #F43F5E 100%
+  );
+}
+
+/* ===== Vignette Effect ===== */
+.vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  z-index: 1;
+}
+
+/* ===== Floating Geometric Shapes ===== */
+.floatingShapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floatingCube {
+  position: absolute;
+  bottom: -80px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  animation: floatUp linear infinite;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ===== Main Container ===== */
+.welcomeContainer {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 60px 24px 40px;
+  text-align: center;
+  z-index: 10;
+  min-height: 100vh;
+}
+
+/* ===== Logo Section ===== */
+.logoSection {
+  margin-bottom: 50px;
+}
+
+.gameName {
+  font-size: 4.5rem;
+  font-weight: 900;
+  margin: 0;
+  line-height: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', Roboto, sans-serif;
+  animation: logoEntrance 0.8s ease-out;
+  display: flex;
+  justify-content: center;
+}
+
+/* Individual letter styling for curve effect */
+.letter {
+  display: inline-block;
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.8),
+    0 4px 0 rgba(255, 255, 255, 0.6),
+    0 6px 0 rgba(255, 255, 255, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(255, 255, 255, 0.5);
+  animation: logoShine 3s ease-in-out infinite;
+}
+
+/* Subtle arc curve - letters dip slightly in middle */
+.letter1 { transform: translateY(0px) rotate(-4deg); }
+.letter2 { transform: translateY(4px) rotate(-2deg); }
+.letter3 { transform: translateY(6px) rotate(0deg); }
+.letter4 { transform: translateY(4px) rotate(2deg); }
+.letter5 { transform: translateY(2px) rotate(3deg); }
+.letter6 { transform: translateY(0px) rotate(4deg); }
+
+.logoAccent {
+  color: #fef08a;
+  text-shadow:
+    0 2px 0 rgba(254, 240, 138, 0.8),
+    0 4px 0 rgba(250, 204, 21, 0.6),
+    0 6px 0 rgba(234, 179, 8, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(250, 204, 21, 0.5);
+  animation: logoShine 3s ease-in-out infinite 0.5s;
+}
+
+@keyframes logoEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes logoShine {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+}
+
+.taglineWrapper {
+  margin-top: 16px;
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Game Modes Section ===== */
+.gameModes {
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 80px;
+  animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+
+.modeGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ===== iOS Mobile Game Cards ===== */
+.modeButton {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  /* Squishy button transition */
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.15s ease;
+  /* Pop-up entrance animation */
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+/* Glossy shine overlay */
+.buttonShine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border-radius: 20px 20px 50% 50%;
+  pointer-events: none;
+}
+
+/* Stagger the pop-in animation for each button */
+.modeButton:nth-child(1) {
+  animation-delay: 0.3s;
+}
+
+.modeButton:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.modeButton:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Squishy press effect */
+.modeButton:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease-out;
+}
+
+.modeButton:hover {
+  transform: scale(1.02);
+}
+
+/* Classic Mode - Vibrant Blue-Cyan */
+.classicMode {
+  background: linear-gradient(
+    135deg,
+    #00D9FF 0%,
+    #0099FF 50%,
+    #0066CC 100%
+  );
+  box-shadow:
+    0 10px 30px rgba(0, 153, 255, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.classicMode:active {
+  box-shadow:
+    0 4px 15px rgba(0, 153, 255, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Hard Mode - Fiery Orange-Red */
+.hardMode {
+  background: linear-gradient(
+    135deg,
+    #FF6B35 0%,
+    #F7418F 50%,
+    #D63384 100%
+  );
+  box-shadow:
+    0 10px 30px rgba(247, 65, 143, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.hardMode:active {
+  box-shadow:
+    0 4px 15px rgba(247, 65, 143, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Story Mode - Golden Yellow-Orange */
+.storyMode {
+  background: linear-gradient(
+    135deg,
+    #FFD93D 0%,
+    #FF9F1C 50%,
+    #FF6B00 100%
+  );
+  box-shadow:
+    0 10px 30px rgba(255, 159, 28, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.storyMode:active {
+  box-shadow:
+    0 4px 15px rgba(255, 159, 28, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Icon Area - Larger with glow effect */
+.modeIconArea {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.iconGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.modeIcon {
+  font-size: 2rem;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Mode Content */
+.modeContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.modeName {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.modeDescription {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+/* Badge styling */
+.modeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgeStar {
+  font-size: 0.7rem;
+}
+
+.badgeHard {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.badgeStory {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Play Button */
+.playButton {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.2s ease;
+}
+
+.modeButton:hover .playButton {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.playIcon {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-left: 2px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* ===== Credits Section ===== */
+.credits {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  animation: fadeInUp 0.6s ease-out 0.7s both;
+}
+
+.builtBy {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 0.7rem;
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.adGames {
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 700;
+}
+
+.version {
+  color: rgba(255, 255, 255, 0.15);
+  font-size: 0.65rem;
+  margin: 4px 0 0 0;
+  font-weight: 500;
+}
+
+/* ===== Tablet and Larger ===== */
+@media (min-width: 768px) {
+  .gameName {
+    font-size: 6rem;
+  }
+
+  .welcomeContainer {
+    max-width: 440px;
+  }
+
+  .modeButton {
+    padding: 20px 24px;
+  }
+
+  .modeButton:hover {
+    transform: scale(1.03) translateY(-2px);
+  }
+
+  .modeButton:active {
+    transform: scale(0.95);
+  }
+
+  .modeIconArea {
+    width: 68px;
+    height: 68px;
+  }
+
+  .modeIcon {
+    font-size: 2.2rem;
+  }
+
+  .modeName {
+    font-size: 1.35rem;
+  }
+
+  .playButton {
+    width: 50px;
+    height: 50px;
+  }
+
+  .playIcon {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===== Small Screens ===== */
+@media (max-height: 700px) {
+  .welcomeContainer {
+    padding: 40px 24px 30px;
+  }
+
+  .logoSection {
+    margin-bottom: 40px;
+  }
+
+  .gameName {
+    font-size: 3.5rem;
+  }
+
+  .credits {
+    padding-top: 30px;
+  }
+}

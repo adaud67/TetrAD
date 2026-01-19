@@ -1,0 +1,100 @@
+/* SplashScreen - AD Gaming Studio */
+
+.splashOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background: linear-gradient(
+    135deg,
+    #0f0f0f 0%,
+    #1a1a2e 50%,
+    #16213e 100%
+  );
+  animation: fadeOut 0.4s ease-out 1.6s forwards;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #7C3AED 0%,
+    #EC4899 100%
+  );
+  border-radius: 24px;
+  box-shadow:
+    0 20px 60px rgba(124, 58, 237, 0.4),
+    0 10px 30px rgba(236, 72, 153, 0.3);
+  animation: logoPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    box-shadow:
+      0 20px 60px rgba(124, 58, 237, 0.4),
+      0 10px 30px rgba(236, 72, 153, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 25px 70px rgba(124, 58, 237, 0.5),
+      0 15px 40px rgba(236, 72, 153, 0.4);
+  }
+}
+
+.logoAD {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -2px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', Roboto, sans-serif;
+}
+
+.studioName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', Roboto, sans-serif;
+}

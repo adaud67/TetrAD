@@ -1,0 +1,256 @@
+/* LevelUpNotification - Premium iOS Celebration */
+
+.levelUpOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2500;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Vignette dim effect */
+.vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  animation: vignettePulse 2.5s ease-out forwards;
+}
+
+@keyframes vignettePulse {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Confetti Container */
+.confettiContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  border-radius: 2px;
+  animation: confettiFall var(--duration) ease-out forwards;
+  animation-delay: var(--delay);
+  opacity: 0;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    top: var(--start-y);
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    top: var(--end-y);
+    transform: translateX(var(--wobble)) rotate(720deg);
+  }
+}
+
+/* Main Celebration Content */
+.celebrationContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: celebrationEntry 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             celebrationExit 0.4s ease-in 2s forwards;
+}
+
+@keyframes celebrationEntry {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes celebrationExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Burst Rings */
+.burstRing1, .burstRing2, .burstRing3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid;
+  animation: burstExpand 1s ease-out forwards;
+}
+
+.burstRing1 {
+  border-color: rgba(255, 217, 61, 0.8);
+  animation-delay: 0s;
+}
+
+.burstRing2 {
+  border-color: rgba(255, 107, 107, 0.6);
+  animation-delay: 0.1s;
+}
+
+.burstRing3 {
+  border-color: rgba(167, 139, 250, 0.4);
+  animation-delay: 0.2s;
+}
+
+@keyframes burstExpand {
+  0% {
+    width: 50px;
+    height: 50px;
+    opacity: 1;
+  }
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+/* Star Decorations */
+.starDecoration {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.star {
+  font-size: 1.5rem;
+  animation: starPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             starFloat 1s ease-in-out infinite 0.5s;
+  animation-delay: var(--delay), calc(var(--delay) + 0.5s);
+  opacity: 0;
+}
+
+@keyframes starPop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes starFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Level Up Text */
+.levelUpText {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #FFFFFF;
+  text-shadow:
+    0 0 20px rgba(255, 217, 61, 1),
+    0 0 40px rgba(255, 217, 61, 0.8),
+    0 0 60px rgba(255, 107, 107, 0.6),
+    0 4px 8px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif;
+  animation: textShake 0.5s ease-in-out 0.3s;
+}
+
+@keyframes textShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-2deg); }
+  40% { transform: translateX(5px) rotate(2deg); }
+  60% { transform: translateX(-3px) rotate(-1deg); }
+  80% { transform: translateX(3px) rotate(1deg); }
+}
+
+/* Level Number */
+.levelNumber {
+  position: relative;
+}
+
+.levelValue {
+  font-size: 5rem;
+  font-weight: 900;
+  background: linear-gradient(180deg, #FFD93D 0%, #FF9F1C 50%, #FF6B6B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(255, 217, 61, 1))
+          drop-shadow(0 0 60px rgba(255, 159, 28, 0.8))
+          drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif;
+  animation: levelPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  line-height: 1;
+}
+
+@keyframes levelPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .levelUpText {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+  }
+
+  .levelValue {
+    font-size: 3.5rem;
+  }
+
+  .star {
+    font-size: 1.2rem;
+  }
+
+  .starDecoration {
+    gap: 10px;
+  }
+}

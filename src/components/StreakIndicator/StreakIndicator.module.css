@@ -1,0 +1,109 @@
+/* StreakIndicator styles */
+
+.streakIndicator {
+  position: fixed;
+  top: 120px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3),
+              inset 0 2px 0 rgba(255, 255, 255, 0.2);
+  z-index: 1000;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Removed streakPulse animation for performance */
+
+.icon {
+  font-size: 2rem;
+}
+
+/* Removed fireFlicker animation for performance */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.multiplier {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Color levels based on streak */
+.level1 {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.35) 0%, rgba(255, 165, 0, 0.35) 100%);
+  color: #FFD700;
+}
+
+.level2 {
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.4) 0%, rgba(255, 99, 71, 0.4) 100%);
+  color: #FF8C00;
+}
+
+.level3 {
+  background: linear-gradient(135deg, rgba(255, 99, 71, 0.45) 0%, rgba(220, 20, 60, 0.45) 100%);
+  color: #FF6347;
+}
+
+.level4 {
+  background: linear-gradient(135deg, rgba(204, 0, 204, 0.5) 0%, rgba(153, 0, 204, 0.5) 100%);
+  color: #CC00CC;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3),
+              inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.level5 {
+  background: linear-gradient(135deg, rgba(0, 191, 255, 0.6) 0%, rgba(0, 153, 204, 0.6) 100%);
+  color: #00BFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3),
+              inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .streakIndicator {
+    top: 80px;
+    right: 10px;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .icon {
+    font-size: 1.5rem;
+  }
+
+  .text {
+    font-size: 0.9rem;
+  }
+
+  .multiplier {
+    font-size: 0.75rem;
+  }
+
+  .count {
+    font-size: 0.65rem;
+  }
+}

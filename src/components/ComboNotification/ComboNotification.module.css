@@ -1,0 +1,310 @@
+/* ComboNotification - Premium iOS Floating Text */
+
+.notificationContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1500;
+  overflow: hidden;
+}
+
+.notification {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+/* ===== Floating Text ===== */
+.floatingText {
+  position: relative;
+  text-align: center;
+  animation: floatUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.15);
+  }
+  30% {
+    transform: translateY(-20px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.9);
+  }
+}
+
+.comboLabel {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif;
+}
+
+.pointsValue {
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif;
+}
+
+.streakBadge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+/* ===== Color Themes ===== */
+
+/* Normal (1 line) - Cyan */
+.normal .comboLabel {
+  color: #00E5FF;
+  text-shadow:
+    0 0 10px rgba(0, 229, 255, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.normal .pointsValue {
+  color: #FFFFFF;
+  text-shadow:
+    0 0 15px rgba(0, 229, 255, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.normalParticle {
+  background: radial-gradient(circle, #00E5FF, #00B8D4);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+}
+
+/* Good (2 lines) - Green */
+.good .comboLabel {
+  color: #00E676;
+  text-shadow:
+    0 0 15px rgba(0, 230, 118, 0.9),
+    0 0 30px rgba(0, 230, 118, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.good .pointsValue {
+  color: #FFFFFF;
+  text-shadow:
+    0 0 20px rgba(0, 230, 118, 0.7),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.goodParticle {
+  background: radial-gradient(circle, #00E676, #00C853);
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.9);
+}
+
+/* Great (3 lines) - Orange */
+.great .comboLabel {
+  color: #FF9100;
+  text-shadow:
+    0 0 20px rgba(255, 145, 0, 1),
+    0 0 40px rgba(255, 145, 0, 0.6),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+  animation: floatUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+             pulseGlow 0.3s ease-in-out 3;
+}
+.great .pointsValue {
+  color: #FFFFFF;
+  text-shadow:
+    0 0 25px rgba(255, 145, 0, 0.8),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.greatParticle {
+  background: radial-gradient(circle, #FF9100, #FF6D00);
+  box-shadow: 0 0 12px rgba(255, 145, 0, 1);
+}
+.greatRing {
+  border-color: rgba(255, 145, 0, 0.8);
+  box-shadow: 0 0 20px rgba(255, 145, 0, 0.8);
+}
+
+/* Super (4 lines) - Pink/Magenta */
+.super .comboLabel {
+  color: #FF4081;
+  text-shadow:
+    0 0 25px rgba(255, 64, 129, 1),
+    0 0 50px rgba(255, 64, 129, 0.7),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+  animation: floatUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+             electricFlash 0.1s ease-in-out 5;
+}
+.super .pointsValue {
+  color: #FFFFFF;
+  text-shadow:
+    0 0 30px rgba(255, 64, 129, 0.9),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.super .streakBadge {
+  background: rgba(255, 64, 129, 0.3);
+  color: #FFFFFF;
+}
+.superParticle {
+  background: radial-gradient(circle, #FF4081, #F50057);
+  box-shadow: 0 0 15px rgba(255, 64, 129, 1);
+}
+.superRing {
+  border-color: rgba(255, 64, 129, 0.9);
+  box-shadow: 0 0 30px rgba(255, 64, 129, 0.9);
+}
+
+/* Mega (5+ lines) - Rainbow */
+.mega .comboLabel {
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, #FF6B6B, #FFD93D, #6BCF7F, #4ECDC4, #A78BFA, #FF6B6B);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.8))
+          drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  animation: floatUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+             rainbowShift 1s linear infinite;
+}
+.mega .pointsValue {
+  font-size: 2rem;
+  background: linear-gradient(90deg, #FFD93D, #FF6B6B, #A78BFA, #4ECDC4);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 25px rgba(255, 217, 61, 0.9))
+          drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  animation: rainbowShift 1s linear infinite;
+}
+.mega .streakBadge {
+  background: linear-gradient(90deg, rgba(255, 107, 107, 0.4), rgba(167, 139, 250, 0.4));
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.megaParticle {
+  background: radial-gradient(circle, #FFD93D, #FF6B6B, #A78BFA);
+  box-shadow: 0 0 20px rgba(255, 217, 61, 1);
+  animation: particleBurst var(--duration) ease-out forwards,
+             rainbowHue 0.5s linear infinite;
+  animation-delay: var(--delay);
+}
+.megaRing {
+  border-color: rgba(255, 217, 61, 0.9);
+  box-shadow: 0 0 40px rgba(255, 217, 61, 1),
+              0 0 60px rgba(255, 107, 107, 0.7);
+}
+
+/* ===== Particle Burst ===== */
+.particleBurst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1px;
+  height: 1px;
+}
+
+.particle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  animation: particleBurst var(--duration) ease-out forwards;
+  animation-delay: var(--delay);
+  will-change: transform, opacity;
+}
+
+@keyframes particleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(cos(var(--angle)) * var(--distance)),
+        calc(sin(var(--angle)) * var(--distance))
+      )
+      scale(0.3);
+  }
+}
+
+/* ===== Shockwave Ring ===== */
+.shockwave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  animation: shockwaveExpand 0.6s ease-out forwards;
+  will-change: width, height, opacity;
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+  }
+  100% {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+/* ===== Effect Animations ===== */
+@keyframes pulseGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.4); }
+}
+
+@keyframes electricFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes rainbowShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes rainbowHue {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .comboLabel {
+    font-size: 1.1rem;
+  }
+  .pointsValue {
+    font-size: 1.4rem;
+  }
+  .mega .comboLabel {
+    font-size: 1.3rem;
+  }
+  .mega .pointsValue {
+    font-size: 1.6rem;
+  }
+  .streakBadge {
+    font-size: 0.6rem;
+    padding: 2px 8px;
+  }
+}
