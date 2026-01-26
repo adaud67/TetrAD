@@ -4,7 +4,7 @@ import React, { useContext } from 'react';
 import { GameContext } from '../../context/GameContext';
 import styles from './Header.module.css';
 
-const Header = ({ onGoHome }) => {
+const Header = ({ onGoHome, onOpenSettings }) => {
   const { state, resetGame } = useContext(GameContext);
   const { score, highScore, level, gameStatus, gameMode, targetScore, storyLevel } = state;
 
@@ -21,9 +21,14 @@ const Header = ({ onGoHome }) => {
         </h1>
       </div>
 
-      <button className={styles.resetButton} onClick={resetGame}>
-        {gameStatus === 'gameOver' ? '↻' : '↻'}
-      </button>
+      <div className={styles.rightButtons}>
+        <button className={styles.resetButton} onClick={resetGame}>
+          ↻
+        </button>
+        <button className={styles.settingsButton} onClick={onOpenSettings} title="Settings">
+          ⚙️
+        </button>
+      </div>
     </header>
   );
 };

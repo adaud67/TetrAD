@@ -1,8 +1,31 @@
 import React, { useEffect, useState } from 'react';
+import { prepareInterstitialAd, showInterstitialAd } from '../../services/admob';
 import styles from './InterstitialAd.module.css';
 
 export default function InterstitialAd({ show, onClose, gamesPlayed }) {
   const [countdown, setCountdown] = useState(5);
+  const [adShown, setAdShown] = useState(false);
+
+  useEffect(() => {
+    // Prepare the next interstitial ad
+    prepareInterstitialAd();
+  }, []);
+
+  useEffect(() => {
+    if (show && !adShown) {
+      // Try to show the real AdMob interstitial
+      const tryShowAd = async () => {
+        const shown = await showInterstitialAd();
+        if (shown) {
+          setAdShown(true);
+          // Prepare the next ad
+          prepareInterstitialAd();
+          onClose();
+        }
+      };
+      tryShowAd();
+    }
+  }, [show, adShown, onClose]);
 
   useEffect(() => {
     if (show && countdown > 0) {
@@ -16,11 +39,14 @@ export default function InterstitialAd({ show, onClose, gamesPlayed }) {
   useEffect(() => {
     if (show) {
       setCountdown(5);
+      setAdShown(false);
     }
   }, [show]);
 
-  if (!show) return null;
+  // If ad was shown natively, don't render anything
+  if (!show || adShown) return null;
 
+  // Fallback UI when native ad isn't available (web/development)
   return (
     <div className={styles.overlay}>
       <div className={styles.modal}>
@@ -28,7 +54,7 @@ export default function InterstitialAd({ show, onClose, gamesPlayed }) {
           <div className={styles.adLabel}>Advertisement</div>
           {countdown === 0 ? (
             <button className={styles.closeButton} onClick={onClose}>
-              ✕ Close
+              Close
             </button>
           ) : (
             <div className={styles.countdown}>
@@ -38,17 +64,6 @@ export default function InterstitialAd({ show, onClose, gamesPlayed }) {
         </div>
 
         <div className={styles.adContent}>
-          {/* AdSense Interstitial */}
-          <ins
-            className="adsbygoogle"
-            style={{ display: 'block' }}
-            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-            data-ad-slot="INTERSTITIAL_SLOT_ID"
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          />
-
-          {/* Fallback message */}
           <div className={styles.placeholder}>
             <div className={styles.placeholderIcon}>📺</div>
             <div className={styles.placeholderText}>

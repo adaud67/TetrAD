@@ -7,7 +7,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  padding-top: max(8px, env(safe-area-inset-top));
+  padding-top: calc(env(safe-area-inset-top) + 55px);
   background: transparent;
   flex-shrink: 0;
 }
@@ -114,6 +114,35 @@
   background: rgba(255, 255, 255, 0.3);
 }
 
+.rightButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.settingsButton {
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.settingsButton:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.3);
+}
+
 /* Tablet and larger */
 @media (min-width: 768px) {
   .header {
@@ -133,7 +162,8 @@
   }
 
   .homeButton,
-  .resetButton {
+  .resetButton,
+  .settingsButton {
     width: 44px;
     height: 44px;
     font-size: 1.2rem;

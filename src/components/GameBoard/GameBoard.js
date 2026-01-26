@@ -15,9 +15,13 @@ import LineClearEffect from '../LineClearEffect/LineClearEffect';
 import StreakIndicator from '../StreakIndicator/StreakIndicator';
 import AdBanner from '../AdBanner/AdBanner';
 import InterstitialAd from '../AdBanner/InterstitialAd';
+import ProfileScreen from '../ProfileScreen/ProfileScreen';
+import DailyRewardModal from '../DailyRewardModal/DailyRewardModal';
+import AchievementToast from '../AchievementToast/AchievementToast';
 import styles from './GameBoard.module.css';
-import { START_GAME, START_STORY_LEVEL } from '../../context/gameReducer';
+import { START_GAME, START_STORY_LEVEL, CLEAR_UNLOCKED_ACHIEVEMENTS } from '../../context/gameReducer';
 import { useScreenShake, getShakeTransform } from '../../hooks/useScreenShake';
+import { shouldShowDailyReward } from '../../utils/retentionUtils';
 
 // Vibrant solid color backgrounds for each level
 const levelColors = [
@@ -51,17 +55,39 @@ const getLevelBackground = (level) => {
 };
 
 const GameBoard = () => {
-  const [screen, setScreen] = useState('welcome'); // 'welcome', 'levelSelect', 'game'
+  const [screen, setScreen] = useState('welcome'); // 'welcome', 'levelSelect', 'game', 'profile'
   const [levelUpTimestamp, setLevelUpTimestamp] = useState(null);
   const [showInterstitial, setShowInterstitial] = useState(false);
   const [gamesPlayed, setGamesPlayed] = useState(0);
   const [currentBgColor, setCurrentBgColor] = useState(null); // Current background color
   const [lineClearInfo, setLineClearInfo] = useState(null); // For line clear particles
+  const [showDailyReward, setShowDailyReward] = useState(false); // Daily reward modal
+  const [pendingAchievements, setPendingAchievements] = useState([]); // Achievement toast queue
   const { state, dispatch } = useContext(GameContext);
   const prevLevel = useRef(state.level);
   const prevGameStatus = useRef(state.gameStatus);
   const prevComboInfo = useRef(state.lastComboInfo);
   const { isShaking, shakeOffset, triggerShake } = useScreenShake();
+
+  // Check for unclaimed daily reward on mount
+  useEffect(() => {
+    if (shouldShowDailyReward()) {
+      // Small delay to let the welcome screen render first
+      const timer = setTimeout(() => {
+        setShowDailyReward(true);
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  // Watch for achievements from game state
+  useEffect(() => {
+    if (state.pendingAchievements && state.pendingAchievements.length > 0) {
+      setPendingAchievements(prev => [...prev, ...state.pendingAchievements]);
+      // Clear achievements from game state after adding to local state
+      dispatch({ type: CLEAR_UNLOCKED_ACHIEVEMENTS });
+    }
+  }, [state.pendingAchievements, dispatch]);
 
   const handleStartGame = (mode) => {
     dispatch({ type: START_GAME, payload: mode });
@@ -172,6 +198,26 @@ const GameBoard = () => {
     setShowInterstitial(false);
   };
 
+  const handleOpenProfile = () => {
+    setScreen('profile');
+  };
+
+  const handleOpenDailyReward = () => {
+    setShowDailyReward(true);
+  };
+
+  const handleCloseDailyReward = () => {
+    setShowDailyReward(false);
+  };
+
+  const handleAchievementUnlocked = (achievement) => {
+    setPendingAchievements(prev => [...prev, achievement]);
+  };
+
+  const handleAchievementComplete = () => {
+    setPendingAchievements([]);
+  };
+
   return (
     <div
       className={styles.gameBoardContainer}
@@ -184,6 +230,15 @@ const GameBoard = () => {
         <WelcomeScreen
           onStartGame={handleStartGame}
           onStoryMode={handleStoryMode}
+          onOpenProfile={handleOpenProfile}
+          onOpenDailyReward={handleOpenDailyReward}
+        />
+      )}
+
+      {screen === 'profile' && (
+        <ProfileScreen
+          onBack={handleGoHome}
+          onOpenDailyReward={handleOpenDailyReward}
         />
       )}
 
@@ -265,6 +320,19 @@ const GameBoard = () => {
           />
         </>
       )}
+
+      {/* Daily Reward Modal - can appear on any screen */}
+      <DailyRewardModal
+        isOpen={showDailyReward}
+        onClose={handleCloseDailyReward}
+        onAchievementUnlocked={handleAchievementUnlocked}
+      />
+
+      {/* Achievement Toast - can appear on any screen */}
+      <AchievementToast
+        achievements={pendingAchievements}
+        onComplete={handleAchievementComplete}
+      />
     </div>
   );
 };

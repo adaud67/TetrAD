@@ -2,6 +2,64 @@
 
 const STORAGE_KEY = 'blockBlastGameData';
 
+// Default retention data structures
+const getDefaultPlayerStats = () => ({
+  totalScore: 0,
+  totalLinesCleared: 0,
+  bestCombo: 0,
+  perfectClears: 0,
+  playerLevel: 1,
+  playerXP: 0,
+  joinDate: null,
+});
+
+const getDefaultDailyRewards = () => ({
+  lastClaimDate: null,      // "YYYY-MM-DD"
+  currentStreak: 0,         // 1-7, resets after 7
+  claimedToday: false,
+});
+
+const getDefaultAchievements = () => ({
+  firstGame: { unlocked: false, progress: 0, unlockedAt: null },
+  tenGames: { unlocked: false, progress: 0, unlockedAt: null },
+  fiftyGames: { unlocked: false, progress: 0, unlockedAt: null },
+  score1k: { unlocked: false, progress: 0, unlockedAt: null },
+  score5k: { unlocked: false, progress: 0, unlockedAt: null },
+  score10k: { unlocked: false, progress: 0, unlockedAt: null },
+  score25k: { unlocked: false, progress: 0, unlockedAt: null },
+  combo3: { unlocked: false, progress: 0, unlockedAt: null },
+  combo5: { unlocked: false, progress: 0, unlockedAt: null },
+  combo10: { unlocked: false, progress: 0, unlockedAt: null },
+  perfectClear1: { unlocked: false, progress: 0, unlockedAt: null },
+  perfectClear5: { unlocked: false, progress: 0, unlockedAt: null },
+  dailyStreak3: { unlocked: false, progress: 0, unlockedAt: null },
+  dailyStreak7: { unlocked: false, progress: 0, unlockedAt: null },
+  dailyStreak14: { unlocked: false, progress: 0, unlockedAt: null },
+});
+
+const getDefaultDailyChallenge = () => ({
+  challengeDate: null,
+  completed: false,
+  progress: 0,
+});
+
+const getDefaultData = () => ({
+  highScores: {
+    classic: 0,
+    hard: 0,
+  },
+  gamesPlayed: 0,
+  storyProgress: {
+    currentLevel: 1,
+    completedLevels: [],
+    levelScores: {},
+  },
+  playerStats: getDefaultPlayerStats(),
+  dailyRewards: getDefaultDailyRewards(),
+  achievements: getDefaultAchievements(),
+  dailyChallenge: getDefaultDailyChallenge(),
+});
+
 // Get saved data from localStorage
 export const loadGameData = () => {
   try {
@@ -15,23 +73,30 @@ export const loadGameData = () => {
           hard: 0,
         };
       }
+      // Migrate: add retention data if missing
+      if (!parsed.playerStats) {
+        parsed.playerStats = getDefaultPlayerStats();
+        // Set join date to now for existing users
+        parsed.playerStats.joinDate = new Date().toISOString();
+      }
+      if (!parsed.dailyRewards) {
+        parsed.dailyRewards = getDefaultDailyRewards();
+      }
+      if (!parsed.achievements) {
+        parsed.achievements = getDefaultAchievements();
+      }
+      if (!parsed.dailyChallenge) {
+        parsed.dailyChallenge = getDefaultDailyChallenge();
+      }
       return parsed;
     }
   } catch (error) {
     console.error('Error loading game data:', error);
   }
-  return {
-    highScores: {
-      classic: 0,
-      hard: 0,
-    },
-    gamesPlayed: 0,
-    storyProgress: {
-      currentLevel: 1,
-      completedLevels: [],
-      levelScores: {}, // Best score for each level
-    },
-  };
+  const defaultData = getDefaultData();
+  // Set join date for new users
+  defaultData.playerStats.joinDate = new Date().toISOString();
+  return defaultData;
 };
 
 // Save game data to localStorage
@@ -168,4 +233,96 @@ export const resetStoryProgress = () => {
     levelScores: {},
   };
   saveGameData(data);
+};
+
+// =============== RETENTION SYSTEM ===============
+
+// Player Stats
+export const getPlayerStats = () => {
+  const data = loadGameData();
+  return data.playerStats || getDefaultPlayerStats();
+};
+
+export const updatePlayerStats = (updates) => {
+  const data = loadGameData();
+  data.playerStats = { ...data.playerStats, ...updates };
+  saveGameData(data);
+  return data.playerStats;
+};
+
+export const addToPlayerStats = (field, amount) => {
+  const data = loadGameData();
+  if (data.playerStats[field] !== undefined) {
+    data.playerStats[field] += amount;
+    saveGameData(data);
+  }
+  return data.playerStats;
+};
+
+// Daily Rewards
+export const getDailyRewards = () => {
+  const data = loadGameData();
+  return data.dailyRewards || getDefaultDailyRewards();
+};
+
+export const updateDailyRewards = (updates) => {
+  const data = loadGameData();
+  data.dailyRewards = { ...data.dailyRewards, ...updates };
+  saveGameData(data);
+  return data.dailyRewards;
+};
+
+export const claimDailyReward = (dateString, newStreak) => {
+  const data = loadGameData();
+  data.dailyRewards.lastClaimDate = dateString;
+  data.dailyRewards.currentStreak = newStreak;
+  data.dailyRewards.claimedToday = true;
+  saveGameData(data);
+  return data.dailyRewards;
+};
+
+// Achievements
+export const getAchievements = () => {
+  const data = loadGameData();
+  return data.achievements || getDefaultAchievements();
+};
+
+export const unlockAchievement = (achievementId) => {
+  const data = loadGameData();
+  if (data.achievements[achievementId] && !data.achievements[achievementId].unlocked) {
+    data.achievements[achievementId].unlocked = true;
+    data.achievements[achievementId].unlockedAt = new Date().toISOString();
+    saveGameData(data);
+    return true; // Newly unlocked
+  }
+  return false; // Already unlocked or doesn't exist
+};
+
+export const updateAchievementProgress = (achievementId, progress) => {
+  const data = loadGameData();
+  if (data.achievements[achievementId]) {
+    data.achievements[achievementId].progress = progress;
+    saveGameData(data);
+  }
+  return data.achievements[achievementId];
+};
+
+// Daily Challenge
+export const getDailyChallenge = () => {
+  const data = loadGameData();
+  return data.dailyChallenge || getDefaultDailyChallenge();
+};
+
+export const updateDailyChallenge = (updates) => {
+  const data = loadGameData();
+  data.dailyChallenge = { ...data.dailyChallenge, ...updates };
+  saveGameData(data);
+  return data.dailyChallenge;
+};
+
+export const completeDailyChallenge = () => {
+  const data = loadGameData();
+  data.dailyChallenge.completed = true;
+  saveGameData(data);
+  return data.dailyChallenge;
 };

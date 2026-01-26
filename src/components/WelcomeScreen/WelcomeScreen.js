@@ -2,6 +2,9 @@
 
 import React from 'react';
 import styles from './WelcomeScreen.module.css';
+import ProfileButton from '../ProfileButton/ProfileButton';
+import DailyStreakBadge from '../DailyStreakBadge/DailyStreakBadge';
+import DailyChallenge from '../DailyChallenge/DailyChallenge';
 
 // Floating geometric shapes for animated background
 const FloatingShapes = () => {
@@ -34,11 +37,17 @@ const FloatingShapes = () => {
   );
 };
 
-const WelcomeScreen = ({ onStartGame, onStoryMode }) => {
+const WelcomeScreen = ({ onStartGame, onStoryMode, onOpenProfile, onOpenDailyReward }) => {
   return (
     <div className={styles.overlay}>
       <FloatingShapes />
       <div className={styles.vignette} />
+
+      {/* Top bar with streak and profile */}
+      <div className={styles.topBar}>
+        <DailyStreakBadge onClick={onOpenDailyReward} />
+        <ProfileButton onClick={onOpenProfile} />
+      </div>
 
       <div className={styles.welcomeContainer}>
         <div className={styles.logoSection}>
@@ -129,6 +138,11 @@ const WelcomeScreen = ({ onStartGame, onStoryMode }) => {
               </div>
             </button>
           </div>
+        </div>
+
+        {/* Daily Challenge Card */}
+        <div className={styles.challengeSection}>
+          <DailyChallenge onStartGame={onStartGame} />
         </div>
 
         <div className={styles.credits}>

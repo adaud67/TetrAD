@@ -16,9 +16,12 @@ import {
   findNearMissLines,
 } from '../utils/gameLogic';
 import { triggerFeedback, triggerPerfectClear, triggerStreakMilestone } from '../utils/feedbackTriggers';
-import { generatePieceQueue } from '../utils/pieceShapes';
-import { shouldAddPresetBlocks, incrementGamesPlayed, completeStoryLevel } from '../utils/localStorage';
+import { generatePieceQueue, resetTensionState, updateComboMomentum, updateHotStreak } from '../utils/pieceShapes';
+import { shouldAddPresetBlocks, incrementGamesPlayed, completeStoryLevel, getPlayerStats, updatePlayerStats, addToPlayerStats } from '../utils/localStorage';
 import { createLevelGrid, getLevel, isLevelComplete } from '../utils/storyLevels';
+import { checkScoreAchievements, checkComboAchievements, checkGameCountAchievements, checkPerfectClearAchievements } from '../utils/achievementDefinitions';
+import { updateChallengeProgress } from '../utils/challengeGenerator';
+import { addXP } from '../utils/retentionUtils';
 
 // Action types
 export const PLACE_PIECE = 'PLACE_PIECE';
@@ -30,9 +33,13 @@ export const START_GAME = 'START_GAME';
 export const START_STORY_LEVEL = 'START_STORY_LEVEL';
 export const COMPLETE_LEVEL = 'COMPLETE_LEVEL';
 export const CONTINUE_GAME = 'CONTINUE_GAME';
+export const CLEAR_UNLOCKED_ACHIEVEMENTS = 'CLEAR_UNLOCKED_ACHIEVEMENTS';
 
 // Initial state factory
 export const createInitialState = (highScore = 0, gameMode = 'classic', storyLevel = null) => {
+  // Reset the Flow State tension cycle for fresh gameplay
+  resetTensionState();
+
   // Increment games played counter (not for story mode)
   if (gameMode !== 'story') {
     incrementGamesPlayed();
@@ -75,6 +82,8 @@ export const createInitialState = (highScore = 0, gameMode = 'classic', storyLev
     targetScore, // Target score for story mode
     levelInfo, // Level metadata for story mode
     hasContinued: false, // Track if player has used continue (watch ad) this game
+    pendingAchievements: [], // Achievements unlocked this session
+    sessionLinesCleared: 0, // Lines cleared this game (for challenges)
     dragState: {
       isDragging: false,
       pieceId: null,
@@ -115,6 +124,13 @@ export const gameReducer = (state, action) => {
       } else {
         newStreak = 0;
       }
+
+      // Update Combo Momentum for Dopamine-First engine
+      const totalLinesCleared = completedLines.rows.length + completedLines.cols.length;
+      updateComboMomentum(totalLinesCleared);
+
+      // Update Hot Streak tracking for reward system
+      updateHotStreak(totalLinesCleared, state.piecesPlaced);
 
       // Clear completed lines and calculate score
       if (hasCompletedLines) {
@@ -241,6 +257,66 @@ export const gameReducer = (state, action) => {
         gameStatus = 'gameOver';
       }
 
+      // ===== RETENTION TRACKING =====
+      let newPendingAchievements = [...state.pendingAchievements];
+      let newSessionLinesCleared = state.sessionLinesCleared;
+
+      // Track lines cleared for this session
+      if (hasCompletedLines) {
+        newSessionLinesCleared += totalLinesCleared;
+
+        // Update player stats for lines cleared
+        addToPlayerStats('totalLinesCleared', totalLinesCleared);
+
+        // Check combo achievements
+        if (newCombo >= 3) {
+          const comboAchievements = checkComboAchievements(newCombo);
+          newPendingAchievements = [...newPendingAchievements, ...comboAchievements];
+
+          // Update best combo if new record
+          const stats = getPlayerStats();
+          if (newCombo > stats.bestCombo) {
+            updatePlayerStats({ bestCombo: newCombo });
+          }
+        }
+
+        // Track perfect clears
+        if (isPerfectClear(newGrid)) {
+          addToPlayerStats('perfectClears', 1);
+          const stats = getPlayerStats();
+          const perfectClearAchievements = checkPerfectClearAchievements(stats.perfectClears);
+          newPendingAchievements = [...newPendingAchievements, ...perfectClearAchievements];
+
+          // Update daily challenge for perfect clear
+          updateChallengeProgress('perfectClear', 1);
+        }
+
+        // Update daily challenge progress for lines
+        updateChallengeProgress('lines', newSessionLinesCleared);
+
+        // Update daily challenge progress for combos
+        updateChallengeProgress('combo', newCombo);
+      }
+
+      // Update daily challenge progress for score
+      updateChallengeProgress('score', newScore);
+
+      // When game ends, update total stats and check achievements
+      if (gameStatus === 'gameOver' || gameStatus === 'levelComplete') {
+        // Update total score
+        addToPlayerStats('totalScore', newScore);
+
+        // Check score achievements
+        const scoreAchievements = checkScoreAchievements(newScore);
+        newPendingAchievements = [...newPendingAchievements, ...scoreAchievements];
+
+        // Award XP based on score (1 XP per 100 points)
+        const gameXP = Math.floor(newScore / 100);
+        if (gameXP > 0) {
+          addXP(gameXP);
+        }
+      }
+
       return {
         ...state,
         grid: newGrid,
@@ -254,6 +330,8 @@ export const gameReducer = (state, action) => {
         lastComboInfo: comboInfo,
         nearMissLines,
         gameStatus,
+        pendingAchievements: newPendingAchievements,
+        sessionLinesCleared: newSessionLinesCleared,
         dragState: {
           isDragging: false,
           pieceId: null,
@@ -299,8 +377,15 @@ export const gameReducer = (state, action) => {
 
     case START_GAME: {
       const gameMode = action.payload;
+      const newState = createInitialState(state.highScore, gameMode, null);
+
+      // Check game count achievements (games played was already incremented in createInitialState)
+      const gamesPlayed = require('../utils/localStorage').getGamesPlayed();
+      const gameAchievements = checkGameCountAchievements(gamesPlayed);
+
       return {
-        ...createInitialState(state.highScore, gameMode, null),
+        ...newState,
+        pendingAchievements: gameAchievements,
       };
     }
 
@@ -341,6 +426,13 @@ export const gameReducer = (state, action) => {
         hasContinued: true,
         combo: 0,
         streak: 0,
+      };
+    }
+
+    case CLEAR_UNLOCKED_ACHIEVEMENTS: {
+      return {
+        ...state,
+        pendingAchievements: [],
       };
     }
 

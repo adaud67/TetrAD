@@ -46,6 +46,12 @@
   font-weight: 500;
 }
 
+.adSpace {
+  height: 50px;
+  min-height: 50px;
+  flex-shrink: 0;
+}
+
 @media (min-width: 768px) {
   .adContainer {
     height: 50px !important;
