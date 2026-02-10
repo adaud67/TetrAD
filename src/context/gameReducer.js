@@ -16,12 +16,13 @@ import {
   findNearMissLines,
 } from '../utils/gameLogic';
 import { triggerFeedback, triggerPerfectClear, triggerStreakMilestone } from '../utils/feedbackTriggers';
-import { generatePieceQueue, resetTensionState, updateComboMomentum, updateHotStreak } from '../utils/pieceShapes';
+import { generatePieceQueue, resetTensionState, updateComboMomentum, updateHotStreak, recordPerfectClear } from '../utils/pieceGenerator';
 import { shouldAddPresetBlocks, incrementGamesPlayed, completeStoryLevel, getPlayerStats, updatePlayerStats, addToPlayerStats } from '../utils/localStorage';
 import { createLevelGrid, getLevel, isLevelComplete } from '../utils/storyLevels';
 import { checkScoreAchievements, checkComboAchievements, checkGameCountAchievements, checkPerfectClearAchievements } from '../utils/achievementDefinitions';
 import { updateChallengeProgress } from '../utils/challengeGenerator';
 import { addXP } from '../utils/retentionUtils';
+import { processAttack } from '../utils/battleLogic';
 
 // Action types
 export const PLACE_PIECE = 'PLACE_PIECE';
@@ -34,6 +35,7 @@ export const START_STORY_LEVEL = 'START_STORY_LEVEL';
 export const COMPLETE_LEVEL = 'COMPLETE_LEVEL';
 export const CONTINUE_GAME = 'CONTINUE_GAME';
 export const CLEAR_UNLOCKED_ACHIEVEMENTS = 'CLEAR_UNLOCKED_ACHIEVEMENTS';
+export const RECEIVE_ATTACK = 'RECEIVE_ATTACK';
 
 // Initial state factory
 export const createInitialState = (highScore = 0, gameMode = 'classic', storyLevel = null) => {
@@ -96,12 +98,19 @@ export const createInitialState = (highScore = 0, gameMode = 'classic', storyLev
 
 // Game reducer
 export const gameReducer = (state, action) => {
-  switch (action.type) {
-    case PLACE_PIECE: {
-      const { piece, row, col } = action.payload;
+  try {
+    switch (action.type) {
+      case PLACE_PIECE: {
+        const { piece, row, col } = action.payload;
 
-      // Place piece on grid
-      let newGrid = placePieceOnGrid(state.grid, piece, row, col);
+        // Safety check - ensure piece is valid
+        if (!piece || !piece.shape || !Array.isArray(piece.shape)) {
+          console.error('Invalid piece in PLACE_PIECE action');
+          return state;
+        }
+
+        // Place piece on grid
+        let newGrid = placePieceOnGrid(state.grid, piece, row, col);
 
       // Award points for placing the piece (25 points per cell)
       const pieceCells = countPieceCells(piece.shape);
@@ -178,6 +187,9 @@ export const gameReducer = (state, action) => {
           const perfectClearInfo = triggerPerfectClear();
           perfectClearBonus = perfectClearInfo.bonus;
           newScore += perfectClearBonus;
+          // Record for back-to-back perfect clear system
+          const handNumber = Math.floor((state.piecesPlaced + 1) / 3);
+          recordPerfectClear(handNumber);
         }
 
         // Calculate the center position of cleared lines for animation
@@ -228,18 +240,49 @@ export const gameReducer = (state, action) => {
         ? state.level + 1
         : state.level;
 
-      // Generate new pieces if queue is empty (pass grid, piecesPlaced, and score for smart generation)
-      const finalPieces =
-        newPieces.length === 0
-          ? generatePieceQueue(state.level, state.gameMode, newGrid, newPiecesPlaced, newScore)
-          : newPieces;
+      // Generate new pieces if queue is empty
+      let finalPieces = newPieces;
+      if (newPieces.length === 0) {
+        try {
+          finalPieces = generatePieceQueue(state.level, state.gameMode, newGrid, newPiecesPlaced, newScore);
+        } catch (e) {
+          // Emergency fallback
+          finalPieces = [
+            { id: Date.now(), name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+            { id: Date.now() + 1, name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+            { id: Date.now() + 2, name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+          ];
+        }
+      }
 
-      // If leveled up, generate pieces with new level (pass grid, piecesPlaced, and score for smart generation)
+      // Validate pieces - ensure they all have required properties
       const queueSize = state.gameMode === 'gravity' ? 2 : 3;
-      const finalPiecesWithLevel =
-        newLevel > state.level && finalPieces.length === queueSize
-          ? generatePieceQueue(newLevel, state.gameMode, newGrid, newPiecesPlaced, newScore)
-          : finalPieces;
+      if (!finalPieces || !Array.isArray(finalPieces) || finalPieces.length === 0) {
+        finalPieces = [
+          { id: Date.now(), name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+          { id: Date.now() + 1, name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+          { id: Date.now() + 2, name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+        ].slice(0, queueSize);
+      }
+
+      // If leveled up, generate pieces with new level
+      let finalPiecesWithLevel = finalPieces;
+      if (newLevel > state.level && finalPieces.length === queueSize) {
+        try {
+          finalPiecesWithLevel = generatePieceQueue(newLevel, state.gameMode, newGrid, newPiecesPlaced, newScore);
+        } catch (e) {
+          finalPiecesWithLevel = finalPieces;
+        }
+      }
+
+      // Final validation
+      if (!finalPiecesWithLevel || finalPiecesWithLevel.length === 0) {
+        finalPiecesWithLevel = [
+          { id: Date.now(), name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+          { id: Date.now() + 1, name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+          { id: Date.now() + 2, name: 'SINGLE', shape: [[1]], color: '#00FFFF' },
+        ].slice(0, queueSize);
+      }
 
       // Check if game is over
       const gameOver = isGameOver(newGrid, finalPiecesWithLevel);
@@ -436,7 +479,30 @@ export const gameReducer = (state, action) => {
       };
     }
 
+    case RECEIVE_ATTACK: {
+      // Handle incoming garbage attack in battle mode
+      const { lines } = action.payload;
+      if (!lines || lines <= 0) return state;
+
+      // Process the attack - adds garbage rows to bottom of grid
+      const newGrid = processAttack(state.grid, lines);
+
+      // Check if game over (top row has blocks after attack)
+      const topRowHasBlocks = newGrid[0].some(cell => cell !== null);
+
+      return {
+        ...state,
+        grid: newGrid,
+        gameStatus: topRowHasBlocks ? 'gameOver' : state.gameStatus,
+      };
+    }
+
     default:
       return state;
+    }
+  } catch (error) {
+    console.error('Reducer error:', error);
+    // Return current state unchanged on error to prevent crash
+    return state;
   }
 };

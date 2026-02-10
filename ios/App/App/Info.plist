@@ -58,5 +58,13 @@
 	</array>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>This identifier will be used to deliver personalized ads to you.</string>
+
+	<!-- Multipeer Connectivity / Local Network Permissions -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>TetrAD needs to connect to nearby players for Battle Mode.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_tetrad-v1._tcp</string>
+	</array>
 </dict>
 </plist>

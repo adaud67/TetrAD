@@ -6,7 +6,7 @@ import { canPlacePiece } from '../../utils/gameLogic';
 import Cell from './Cell';
 import styles from './Grid.module.css';
 
-const SNAP_THRESHOLD = 0.3; // 30% of cell size - must be within this to snap
+const SNAP_THRESHOLD = 0.4; // 40% of cell size - more forgiving snap threshold
 
 const Grid = () => {
   const { state, placePiece, updateDragState } = useContext(GameContext);
@@ -81,20 +81,19 @@ const Grid = () => {
     let col = Math.floor(exactCol);
     let row = Math.floor(exactRow);
 
-    // Apply snap threshold if requested
-    if (useSnap) {
+    // Apply snap threshold if requested - helps with jittery touch input
+    if (useSnap && lastValidCell.current) {
       const colFraction = exactCol - col;
       const rowFraction = exactRow - row;
 
-      // Check if we're close enough to the cell center to snap
+      // Calculate distance from cell center (0.5 is center)
       const colDistance = Math.abs(colFraction - 0.5);
       const rowDistance = Math.abs(rowFraction - 0.5);
 
-      // If not within snap threshold of center, use last valid position
-      if (colDistance > SNAP_THRESHOLD || rowDistance > SNAP_THRESHOLD) {
-        if (lastValidCell.current) {
-          return lastValidCell.current;
-        }
+      // Only snap to last valid if we're near the edge of a cell (between cells)
+      // This prevents jumping when user is clearly pointing at a new cell
+      if (colDistance > SNAP_THRESHOLD && rowDistance > SNAP_THRESHOLD) {
+        return lastValidCell.current;
       }
     }
 
@@ -366,6 +365,37 @@ const Grid = () => {
     return nearMissLines.rows.includes(row) || nearMissLines.cols.includes(col);
   };
 
+  // Check if a cell should show ghost preview
+  const getGhostInfo = (rowIndex, colIndex) => {
+    if (!dragState.isDragging || !dragState.pieceId || !dragState.previewPosition) {
+      return null;
+    }
+
+    const piece = currentPieces.find((p) => p.id === dragState.pieceId);
+    if (!piece) return null;
+
+    const { row: previewRow, col: previewCol } = dragState.previewPosition;
+
+    // Check if this cell is part of the ghost preview
+    const pieceRow = rowIndex - previewRow;
+    const pieceCol = colIndex - previewCol;
+
+    if (
+      pieceRow >= 0 &&
+      pieceRow < piece.shape.length &&
+      pieceCol >= 0 &&
+      pieceCol < piece.shape[0].length &&
+      piece.shape[pieceRow][pieceCol] === 1
+    ) {
+      return {
+        color: piece.color,
+        isValid: dragState.isValidPlacement,
+      };
+    }
+
+    return null;
+  };
+
   return (
     <div className={styles.gridContainer} onDragLeave={handleDragLeave}>
       <div
@@ -386,6 +416,7 @@ const Grid = () => {
               key={`${rowIndex}-${colIndex}`}
               cell={cell}
               isNearMiss={isNearMiss(rowIndex, colIndex)}
+              ghostInfo={getGhostInfo(rowIndex, colIndex)}
             />
           ))
         )}

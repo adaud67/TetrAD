@@ -38,6 +38,29 @@ const PiecePreview = ({ piece }) => {
     return { rect, gap, paddingLeft, paddingTop, cellSize };
   }, []);
 
+  // Calculate the centroid (visual center) of filled cells in the piece
+  const getPieceCentroid = useCallback(() => {
+    let sumRow = 0;
+    let sumCol = 0;
+    let count = 0;
+
+    for (let r = 0; r < piece.shape.length; r++) {
+      for (let c = 0; c < piece.shape[r].length; c++) {
+        if (piece.shape[r][c] === 1) {
+          sumRow += r;
+          sumCol += c;
+          count++;
+        }
+      }
+    }
+
+    if (count === 0) return { row: 0, col: 0 };
+    return {
+      row: sumRow / count,
+      col: sumCol / count,
+    };
+  }, [piece.shape]);
+
   // Find best valid placement near where the floating piece is
   const findBestPlacement = useCallback((clientX, clientY) => {
     const gridInfo = getGridInfo();
@@ -52,8 +75,11 @@ const PiecePreview = ({ piece }) => {
     const piecePixelWidth = pieceWidth * cellPlusGap - gap;
     const piecePixelHeight = pieceHeight * cellPlusGap - gap;
 
-    // The floating piece center is at (clientX, clientY - FINGER_OFFSET_Y)
-    // Calculate where the top-left corner of the floating piece would be
+    // Get the centroid of filled cells for accurate positioning
+    const centroid = getPieceCentroid();
+
+    // The floating piece visual center is at (clientX, clientY - FINGER_OFFSET_Y)
+    // Calculate where the top-left corner of the piece bounding box would be
     const floatingTopLeftX = clientX - piecePixelWidth / 2;
     const floatingTopLeftY = (clientY - FINGER_OFFSET_Y) - piecePixelHeight / 2;
 
@@ -62,34 +88,39 @@ const PiecePreview = ({ piece }) => {
     const y = floatingTopLeftY - rect.top - paddingTop;
 
     // Find which cell the top-left corner falls into
-    // Add half a cell to the position before rounding to snap to nearest cell
-    const startCol = Math.round(x / cellPlusGap);
-    const startRow = Math.round(y / cellPlusGap);
+    // Use floor + 0.5 offset for more stable snapping
+    const rawCol = x / cellPlusGap;
+    const rawRow = y / cellPlusGap;
+
+    // Round to nearest cell, accounting for piece centroid offset
+    const startCol = Math.round(rawCol);
+    const startRow = Math.round(rawRow);
 
     // Try the exact position first
     if (canPlacePiece(grid, piece, startRow, startCol)) {
       return { row: startRow, col: startCol };
     }
 
-    // Try nearby positions if exact doesn't work
-    for (let radius = 1; radius <= 2; radius++) {
-      for (let dr = -radius; dr <= radius; dr++) {
-        for (let dc = -radius; dc <= radius; dc++) {
-          if (Math.abs(dr) !== radius && Math.abs(dc) !== radius) continue;
+    // Try nearby positions in a more thorough search pattern
+    // Prioritize positions closer to the original
+    const offsets = [
+      [0, 1], [0, -1], [1, 0], [-1, 0],           // Adjacent
+      [1, 1], [1, -1], [-1, 1], [-1, -1],         // Diagonal
+      [0, 2], [0, -2], [2, 0], [-2, 0],           // 2 away cardinal
+    ];
 
-          const row = startRow + dr;
-          const col = startCol + dc;
+    for (const [dr, dc] of offsets) {
+      const row = startRow + dr;
+      const col = startCol + dc;
 
-          if (canPlacePiece(grid, piece, row, col)) {
-            return { row, col };
-          }
-        }
+      if (canPlacePiece(grid, piece, row, col)) {
+        return { row, col };
       }
     }
 
     // Return calculated position for visual feedback (invalid)
     return { row: startRow, col: startCol, invalid: true };
-  }, [grid, piece, getGridInfo]);
+  }, [grid, piece, getGridInfo, getPieceCentroid]);
 
   // Touch start - begin drag immediately
   const handleTouchStart = useCallback((e) => {

@@ -3,16 +3,21 @@
 import React from 'react';
 import styles from './Cell.module.css';
 
-const Cell = ({ cell, isNearMiss }) => {
+const Cell = ({ cell, isNearMiss, ghostInfo }) => {
   const isEmpty = cell === null;
+  const hasGhost = ghostInfo && isEmpty;
 
   return (
     <div
       className={`${styles.cell} ${isEmpty ? styles.empty : styles.filled} ${
-        isNearMiss && isEmpty ? styles.nearMiss : ''
-      }`}
+        isNearMiss && isEmpty && !hasGhost ? styles.nearMiss : ''
+      } ${hasGhost ? (ghostInfo.isValid ? styles.ghostValid : styles.ghostInvalid) : ''}`}
       style={{
-        backgroundColor: isEmpty ? undefined : cell.color,
+        backgroundColor: isEmpty
+          ? hasGhost
+            ? ghostInfo.color
+            : undefined
+          : cell.color,
       }}
     />
   );

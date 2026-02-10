@@ -14,6 +14,25 @@
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  /* Glowing border effect */
+  box-shadow:
+    0 0 15px rgba(124, 58, 237, 0.3),
+    inset 0 0 20px rgba(124, 58, 237, 0.1);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 15px rgba(124, 58, 237, 0.3),
+      inset 0 0 20px rgba(124, 58, 237, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 25px rgba(124, 58, 237, 0.5),
+      0 0 40px rgba(124, 58, 237, 0.2),
+      inset 0 0 25px rgba(124, 58, 237, 0.15);
+  }
 }
 
 .card:hover:not(.completed) {
@@ -26,46 +45,88 @@
   transform: scale(0.98);
 }
 
-.card.completed {
+/* Collapsed state when completed */
+.card.collapsed {
+  padding: 12px 16px;
   cursor: default;
-  opacity: 0.85;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.15) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  animation: none;
 }
 
-.card.completed::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 230, 118, 0.1);
-  pointer-events: none;
+/* Gold glow effect for completed state */
+.card.completedGlow {
+  box-shadow:
+    0 0 20px rgba(255, 215, 0, 0.4),
+    0 0 40px rgba(255, 165, 0, 0.2),
+    inset 0 0 15px rgba(255, 215, 0, 0.1);
+  animation: goldGlow 2s ease-in-out infinite;
 }
 
-.completedBadge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+@keyframes goldGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(255, 215, 0, 0.4),
+      0 0 40px rgba(255, 165, 0, 0.2),
+      inset 0 0 15px rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 30px rgba(255, 215, 0, 0.6),
+      0 0 60px rgba(255, 165, 0, 0.3),
+      inset 0 0 20px rgba(255, 215, 0, 0.15);
+  }
+}
+
+.collapsedContent {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
+}
+
+/* Gold trophy icon with shine effect */
+.collapsedTrophy {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  animation: trophyShine 2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(255, 165, 0, 0.5));
+}
+
+@keyframes trophyShine {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 2px 4px rgba(255, 165, 0, 0.5)) brightness(1);
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 3px 8px rgba(255, 215, 0, 0.7)) brightness(1.2);
+  }
+}
+
+.collapsedCheck {
+  width: 24px;
+  height: 24px;
   background: linear-gradient(135deg, #00E676 0%, #00C853 100%);
-  padding: 6px 12px;
-  border-radius: 12px;
-  z-index: 10;
-}
-
-.checkIcon {
-  font-size: 0.9rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
   color: #ffffff;
+  flex-shrink: 0;
 }
 
-.completedText {
-  font-size: 0.7rem;
+.collapsedText {
+  font-size: 0.8rem;
   font-weight: 700;
   color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  flex: 1;
+}
+
+.collapsedTimer {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .header {

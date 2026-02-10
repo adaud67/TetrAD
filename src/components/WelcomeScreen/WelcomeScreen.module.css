@@ -12,7 +12,7 @@
   align-items: center;
   z-index: 2000;
   overflow: hidden;
-  /* Vibrant purple-magenta gradient for engagement */
+  /* Animated gradient background */
   background: linear-gradient(
     160deg,
     #4C1D95 0%,
@@ -21,18 +21,30 @@
     #EC4899 75%,
     #F43F5E 100%
   );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
 }
 
-/* ===== Top Bar ===== */
-.topBar {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  right: 20px;
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== Bottom Bar (Streak & Profile) ===== */
+.bottomBar {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  z-index: 100;
+  gap: 16px;
+  margin-top: 18px;
+  animation: fadeInUp 0.6s ease-out 0.65s both;
 }
 
 /* ===== Vignette Effect ===== */
@@ -103,7 +115,8 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  padding: 60px 24px 40px;
+  /* Safe area aware padding */
+  padding: calc(env(safe-area-inset-top, 20px) + 40px) 24px calc(env(safe-area-inset-bottom, 20px) + 60px);
   text-align: center;
   z-index: 10;
   min-height: 100vh;
@@ -111,6 +124,7 @@
 
 /* ===== Logo Section ===== */
 .logoSection {
+  margin-top: 30px;
   margin-bottom: 50px;
 }
 
@@ -206,7 +220,7 @@
 .gameModes {
   width: 100%;
   margin-top: auto;
-  margin-bottom: 80px;
+  margin-bottom: 60px;
   animation: fadeInUp 0.6s ease-out 0.5s both;
 }
 
@@ -223,11 +237,15 @@
   gap: 14px;
   padding: 16px 18px;
   border-radius: 20px;
-  border: none;
+  /* Glassmorphism: thin semi-transparent border */
+  border: 0.5px solid rgba(255, 255, 255, 0.35);
   cursor: pointer;
   text-align: left;
   position: relative;
   overflow: hidden;
+  /* Glassmorphism: backdrop blur */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   /* Squishy button transition */
   transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
               box-shadow 0.15s ease;
@@ -252,16 +270,20 @@
 }
 
 /* Stagger the pop-in animation for each button */
-.modeButton:nth-child(1) {
-  animation-delay: 0.3s;
+.modeGrid > .modeButton:nth-of-type(1) {
+  animation-delay: 0.35s;
 }
 
-.modeButton:nth-child(2) {
-  animation-delay: 0.4s;
+.modeGrid > .modeButton:nth-of-type(2) {
+  animation-delay: 0.45s;
 }
 
-.modeButton:nth-child(3) {
-  animation-delay: 0.5s;
+.modeGrid > .modeButton:nth-of-type(3) {
+  animation-delay: 0.55s;
+}
+
+.modeGrid > .modeButton:nth-of-type(4) {
+  animation-delay: 0.65s;
 }
 
 @keyframes popIn {
@@ -288,73 +310,144 @@
   transform: scale(1.02);
 }
 
-/* Classic Mode - Vibrant Blue-Cyan */
+/* Classic Mode - Vibrant Blue-Cyan with enhanced pop shadow */
 .classicMode {
   background: linear-gradient(
     135deg,
-    #00D9FF 0%,
-    #0099FF 50%,
-    #0066CC 100%
+    rgba(0, 217, 255, 0.85) 0%,
+    rgba(0, 153, 255, 0.85) 50%,
+    rgba(0, 102, 204, 0.85) 100%
   );
   box-shadow:
-    0 10px 30px rgba(0, 153, 255, 0.5),
+    0 15px 40px rgba(0, 153, 255, 0.5),
+    0 8px 20px rgba(0, 102, 204, 0.4),
     0 4px 8px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
 }
 
 .classicMode:active {
   box-shadow:
-    0 4px 15px rgba(0, 153, 255, 0.4),
-    0 2px 4px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 6px 20px rgba(0, 153, 255, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-/* Hard Mode - Fiery Orange-Red */
+/* Hard Mode - Fiery Orange-Red with enhanced pop shadow */
 .hardMode {
   background: linear-gradient(
     135deg,
-    #FF6B35 0%,
-    #F7418F 50%,
-    #D63384 100%
+    rgba(255, 107, 53, 0.85) 0%,
+    rgba(247, 65, 143, 0.85) 50%,
+    rgba(214, 51, 132, 0.85) 100%
   );
   box-shadow:
-    0 10px 30px rgba(247, 65, 143, 0.5),
+    0 15px 40px rgba(247, 65, 143, 0.5),
+    0 8px 20px rgba(214, 51, 132, 0.4),
     0 4px 8px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
 }
 
 .hardMode:active {
   box-shadow:
-    0 4px 15px rgba(247, 65, 143, 0.4),
-    0 2px 4px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 6px 20px rgba(247, 65, 143, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-/* Story Mode - Golden Yellow-Orange */
+/* Story Mode - Golden Yellow-Orange with enhanced pop shadow */
 .storyMode {
   background: linear-gradient(
     135deg,
-    #FFD93D 0%,
-    #FF9F1C 50%,
-    #FF6B00 100%
+    rgba(255, 217, 61, 0.85) 0%,
+    rgba(255, 159, 28, 0.85) 50%,
+    rgba(255, 107, 0, 0.85) 100%
   );
   box-shadow:
-    0 10px 30px rgba(255, 159, 28, 0.5),
+    0 15px 40px rgba(255, 159, 28, 0.5),
+    0 8px 20px rgba(255, 107, 0, 0.4),
     0 4px 8px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
 }
 
 .storyMode:active {
   box-shadow:
-    0 4px 15px rgba(255, 159, 28, 0.4),
-    0 2px 4px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 6px 20px rgba(255, 159, 28, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-/* Icon Area - Larger with glow effect */
+/* Battle Mode - Electric Purple with enhanced pop shadow */
+.battleMode {
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.85) 0%,
+    rgba(139, 92, 246, 0.85) 50%,
+    rgba(99, 102, 241, 0.85) 100%
+  );
+  box-shadow:
+    0 15px 40px rgba(139, 92, 246, 0.5),
+    0 8px 20px rgba(99, 102, 241, 0.4),
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.battleMode:active {
+  box-shadow:
+    0 6px 20px rgba(139, 92, 246, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.badgeBattle {
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.4) 0%, rgba(0, 150, 255, 0.4) 100%);
+  border: 1px solid rgba(0, 200, 255, 0.5);
+}
+
+/* ===== Shimmer Overlay Effect ===== */
+.shimmerOverlay {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  animation: shimmerSweep 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes shimmerSweep {
+  0%, 100% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+}
+
+/* Stagger shimmer for different cards */
+.classicMode .shimmerOverlay {
+  animation-delay: 0s;
+}
+
+.hardMode .shimmerOverlay {
+  animation-delay: 1.5s;
+}
+
+.battleMode .shimmerOverlay {
+  animation-delay: 3s;
+}
+
+/* Icon Area - Enhanced with inner glow and drop shadow */
 .modeIconArea {
   width: 60px;
   height: 60px;
@@ -363,9 +456,13 @@
   justify-content: center;
   border-radius: 16px;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
   position: relative;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  /* Inner glow effect */
+  box-shadow:
+    inset 0 0 20px rgba(255, 255, 255, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .iconGlow {
@@ -373,22 +470,22 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.4);
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.5);
   border-radius: 50%;
-  filter: blur(10px);
-  animation: iconPulse 2s ease-in-out infinite;
+  filter: blur(12px);
+  animation: iconPulse 2.5s ease-in-out infinite;
 }
 
 @keyframes iconPulse {
   0%, 100% {
-    opacity: 0.4;
+    opacity: 0.3;
     transform: translate(-50%, -50%) scale(1);
   }
   50% {
-    opacity: 0.7;
-    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.15);
   }
 }
 
@@ -396,7 +493,9 @@
   font-size: 2rem;
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  /* Enhanced drop shadow for separation */
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4))
+          drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
 }
 
 /* Mode Content */
@@ -406,19 +505,20 @@
 }
 
 .modeName {
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 900;
   color: #ffffff;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
   letter-spacing: 0.5px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
 .modeDescription {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
   font-weight: 500;
   margin-bottom: 6px;
+  letter-spacing: 0.3px;
 }
 
 /* Badge styling */
@@ -448,6 +548,54 @@
   background: rgba(0, 0, 0, 0.15);
 }
 
+/* New badge - sparkly effect */
+.badgeNew {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.4) 0%, rgba(255, 165, 0, 0.4) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  animation: newBadgePulse 2s ease-in-out infinite;
+}
+
+@keyframes newBadgePulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  }
+}
+
+/* ===== Story Progress Bar ===== */
+.storyProgress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.storyProgressBar {
+  flex: 1;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.storyProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
+  border-radius: 3px;
+  transition: width 0.5s ease-out;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.storyProgressText {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
 /* Play Button */
 .playButton {
   width: 44px;
@@ -462,9 +610,27 @@
   transition: all 0.2s ease;
 }
 
+/* Pulsing play button animation */
+.playPulse {
+  animation: playButtonPulse 4s ease-in-out infinite;
+}
+
+@keyframes playButtonPulse {
+  0%, 85%, 100% {
+    transform: scale(1);
+  }
+  90% {
+    transform: scale(1.15);
+  }
+  95% {
+    transform: scale(1.05);
+  }
+}
+
 .modeButton:hover .playButton {
   background: rgba(255, 255, 255, 0.4);
   transform: scale(1.1);
+  animation: none;
 }
 
 .playIcon {
@@ -474,20 +640,98 @@
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
 }
 
-/* ===== Challenge Section ===== */
-.challengeSection {
+/* ===== Challenge Wrapper (Translucent & Compact) ===== */
+.challengeWrapper {
   width: 100%;
-  margin-top: 24px;
-  animation: fadeInUp 0.6s ease-out 0.6s both;
+  margin-bottom: 14px;
+  animation: fadeInUp 0.6s ease-out 0.25s both;
+}
+
+.challengeWrapper > div {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  padding: 10px 12px !important;
+  border-radius: 14px !important;
+}
+
+/* Make challenge card content smaller */
+.challengeWrapper [class*="iconContainer"] {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+}
+
+.challengeWrapper [class*="icon"]:not([class*="clock"]) {
+  font-size: 1rem !important;
+}
+
+.challengeWrapper [class*="name"] {
+  font-size: 0.8rem !important;
+  margin-bottom: 2px !important;
+}
+
+.challengeWrapper [class*="description"] {
+  font-size: 0.6rem !important;
+}
+
+.challengeWrapper [class*="progressBar"] {
+  height: 5px !important;
+}
+
+.challengeWrapper [class*="progressSection"] {
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.challengeWrapper [class*="header"] {
+  margin-bottom: 8px !important;
+}
+
+.challengeWrapper [class*="label"] {
+  font-size: 0.55rem !important;
+}
+
+.challengeWrapper [class*="timer"] {
+  font-size: 0.6rem !important;
+}
+
+.challengeWrapper [class*="content"] {
+  margin-bottom: 10px !important;
+  gap: 8px !important;
+}
+
+.challengeWrapper [class*="reward"] {
+  padding-top: 8px !important;
+}
+
+.challengeWrapper [class*="rewardLabel"] {
+  font-size: 0.6rem !important;
+}
+
+.challengeWrapper [class*="rewardValue"] {
+  font-size: 0.75rem !important;
+}
+
+.challengeWrapper [class*="progressText"] {
+  font-size: 0.65rem !important;
+}
+
+.challengeWrapper [class*="playHint"] {
+  font-size: 0.6rem !important;
+  bottom: 10px !important;
+  right: 12px !important;
 }
 
 /* ===== Credits Section ===== */
 .credits {
   position: absolute;
-  bottom: 30px;
+  /* Safe area padding for iPhone home indicator */
+  bottom: calc(env(safe-area-inset-bottom, 20px) + 10px);
   left: 0;
   right: 0;
   animation: fadeInUp 0.6s ease-out 0.7s both;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .builtBy {
@@ -558,7 +802,7 @@
 /* ===== Small Screens ===== */
 @media (max-height: 700px) {
   .welcomeContainer {
-    padding: 40px 24px 30px;
+    padding: calc(env(safe-area-inset-top, 10px) + 30px) 24px calc(env(safe-area-inset-bottom, 10px) + 50px);
   }
 
   .logoSection {
@@ -570,6 +814,6 @@
   }
 
   .credits {
-    padding-top: 30px;
+    bottom: calc(env(safe-area-inset-bottom, 15px) + 8px);
   }
 }

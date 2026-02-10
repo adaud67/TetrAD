@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { GameProvider } from './context/GameProvider';
 import GameBoard from './components/GameBoard/GameBoard';
 import SplashScreen from './components/SplashScreen/SplashScreen';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 
 const SPLASH_SHOWN_KEY = 'adGamingSplashShown';
 
@@ -26,10 +27,12 @@ function App() {
   }, [showSplash]);
 
   return (
-    <GameProvider>
-      {showSplash && <SplashScreen />}
-      <GameBoard />
-    </GameProvider>
+    <ErrorBoundary>
+      <GameProvider>
+        {showSplash && <SplashScreen />}
+        <GameBoard />
+      </GameProvider>
+    </ErrorBoundary>
   );
 }
 

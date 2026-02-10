@@ -18,6 +18,9 @@ import InterstitialAd from '../AdBanner/InterstitialAd';
 import ProfileScreen from '../ProfileScreen/ProfileScreen';
 import DailyRewardModal from '../DailyRewardModal/DailyRewardModal';
 import AchievementToast from '../AchievementToast/AchievementToast';
+import PlaceParticles from '../PlaceParticles/PlaceParticles';
+import BattleLobby from '../BattleLobby/BattleLobby';
+import BattleHUD from '../BattleHUD/BattleHUD';
 import styles from './GameBoard.module.css';
 import { START_GAME, START_STORY_LEVEL, CLEAR_UNLOCKED_ACHIEVEMENTS } from '../../context/gameReducer';
 import { useScreenShake, getShakeTransform } from '../../hooks/useScreenShake';
@@ -55,7 +58,7 @@ const getLevelBackground = (level) => {
 };
 
 const GameBoard = () => {
-  const [screen, setScreen] = useState('welcome'); // 'welcome', 'levelSelect', 'game', 'profile'
+  const [screen, setScreen] = useState('welcome'); // 'welcome', 'levelSelect', 'game', 'profile', 'battleLobby'
   const [levelUpTimestamp, setLevelUpTimestamp] = useState(null);
   const [showInterstitial, setShowInterstitial] = useState(false);
   const [gamesPlayed, setGamesPlayed] = useState(0);
@@ -63,11 +66,27 @@ const GameBoard = () => {
   const [lineClearInfo, setLineClearInfo] = useState(null); // For line clear particles
   const [showDailyReward, setShowDailyReward] = useState(false); // Daily reward modal
   const [pendingAchievements, setPendingAchievements] = useState([]); // Achievement toast queue
+  const [placeTrigger, setPlaceTrigger] = useState(null); // Trigger for place particles
   const { state, dispatch } = useContext(GameContext);
   const prevLevel = useRef(state.level);
   const prevGameStatus = useRef(state.gameStatus);
   const prevComboInfo = useRef(state.lastComboInfo);
+  const prevPiecesCount = useRef(state.currentPieces?.length);
+  const gridRef = useRef(null);
   const { isShaking, shakeOffset, triggerShake } = useScreenShake();
+
+  // Track piece placement for particles
+  useEffect(() => {
+    const currentCount = state.currentPieces?.length || 3;
+    // When pieces refill or one is used, trigger particles
+    if (prevPiecesCount.current !== undefined && currentCount !== prevPiecesCount.current) {
+      // Only trigger when a piece was just placed (count decreased or refilled)
+      if (currentCount < prevPiecesCount.current || (prevPiecesCount.current === 0 && currentCount === 3)) {
+        setPlaceTrigger(Date.now());
+      }
+    }
+    prevPiecesCount.current = currentCount;
+  }, [state.currentPieces]);
 
   // Check for unclaimed daily reward on mount
   useEffect(() => {
@@ -104,7 +123,12 @@ const GameBoard = () => {
   };
 
   const handleGoHome = () => {
-    setScreen('welcome');
+    // Use cleanup version if in battle mode
+    if (battleTestMode || battleOpponent) {
+      handleGoHomeWithCleanup();
+    } else {
+      setScreen('welcome');
+    }
   };
 
   const handleBackToLevelSelect = () => {
@@ -206,6 +230,89 @@ const GameBoard = () => {
     setShowDailyReward(true);
   };
 
+  const handleBattleMode = () => {
+    setScreen('battleLobby');
+  };
+
+  const [battleTestMode, setBattleTestMode] = useState(false);
+  const [battleOpponent, setBattleOpponent] = useState('');
+  const [incomingAttack, setIncomingAttack] = useState(null);
+  const botAttackInterval = useRef(null);
+
+  const handleBattleStart = (isHost, opponentName, isTestMode = false) => {
+    // Start battle game with opponent info
+    dispatch({ type: START_GAME, payload: 'battle' });
+    setBattleOpponent(opponentName);
+    setBattleTestMode(isTestMode);
+    setScreen('game');
+
+    // If test mode, start bot attacks
+    if (isTestMode) {
+      startBotAttacks();
+    }
+  };
+
+  // Handle attack animation complete - apply the actual damage
+  const handleAttackAnimationComplete = (lines) => {
+    dispatch({ type: 'RECEIVE_ATTACK', payload: { lines } });
+    setIncomingAttack(null);
+  };
+
+  // Bot attack simulation for test mode
+  const startBotAttacks = () => {
+    // Clear any existing interval
+    if (botAttackInterval.current) {
+      clearTimeout(botAttackInterval.current);
+    }
+
+    // Bot sends attacks every 8-15 seconds
+    const scheduleNextAttack = () => {
+      const delay = 8000 + Math.random() * 7000; // 8-15 seconds
+      botAttackInterval.current = setTimeout(() => {
+        // Only attack if game is still playing
+        if (state.gameStatus === 'playing') {
+          const lines = Math.random() < 0.7 ? 1 : (Math.random() < 0.8 ? 2 : 3); // Usually 1 line, sometimes 2-3
+          console.log(`[Bot] Sending ${lines} garbage lines!`);
+          // Show attack warning (actual attack applied after animation)
+          setIncomingAttack({ lines, timestamp: Date.now() });
+        }
+        scheduleNextAttack();
+      }, delay);
+    };
+
+    // Start after initial delay
+    setTimeout(scheduleNextAttack, 5000);
+  };
+
+  // Clean up bot attacks when leaving battle or going home
+  useEffect(() => {
+    return () => {
+      if (botAttackInterval.current) {
+        clearTimeout(botAttackInterval.current);
+      }
+    };
+  }, []);
+
+  // Stop bot when game ends
+  useEffect(() => {
+    if (state.gameStatus === 'gameOver' && botAttackInterval.current) {
+      clearTimeout(botAttackInterval.current);
+      setBattleTestMode(false);
+      setBattleOpponent('');
+    }
+  }, [state.gameStatus]);
+
+  // Reset battle state when going home
+  const handleGoHomeWithCleanup = () => {
+    if (botAttackInterval.current) {
+      clearTimeout(botAttackInterval.current);
+    }
+    setBattleTestMode(false);
+    setBattleOpponent('');
+    setIncomingAttack(null);
+    setScreen('welcome');
+  };
+
   const handleCloseDailyReward = () => {
     setShowDailyReward(false);
   };
@@ -230,8 +337,16 @@ const GameBoard = () => {
         <WelcomeScreen
           onStartGame={handleStartGame}
           onStoryMode={handleStoryMode}
+          onBattleMode={handleBattleMode}
           onOpenProfile={handleOpenProfile}
           onOpenDailyReward={handleOpenDailyReward}
+        />
+      )}
+
+      {screen === 'battleLobby' && (
+        <BattleLobby
+          onBack={handleGoHome}
+          onStartBattle={handleBattleStart}
         />
       )}
 
@@ -253,6 +368,15 @@ const GameBoard = () => {
         <>
           <Header onGoHome={handleGoHome} />
 
+          {/* Battle HUD - shows opponent and attack warnings */}
+          {(battleTestMode || battleOpponent) && (
+            <BattleHUD
+              opponentName={battleOpponent}
+              incomingAttack={incomingAttack}
+              onAttackAnimationComplete={handleAttackAnimationComplete}
+            />
+          )}
+
           <div
             className={styles.gameContent}
             style={{
@@ -260,33 +384,40 @@ const GameBoard = () => {
               transition: isShaking ? 'none' : 'transform 0.1s ease-out',
             }}
           >
-            <div className={styles.statsRow}>
-              <div className={styles.stat}>
-                <span className={styles.statValue}>
-                  {state.gameMode === 'story' ? state.storyLevel : state.level}
-                </span>
-                <span className={styles.statLabel}>
-                  {state.gameMode === 'story' ? 'Level' : 'Lvl'}
-                </span>
+            <div className={styles.centeredGameArea}>
+              <div className={styles.statsRow}>
+                <div className={styles.stat}>
+                  <span className={styles.statValue}>
+                    {state.gameMode === 'story' ? state.storyLevel : state.level}
+                  </span>
+                  <span className={styles.statLabel}>
+                    {state.gameMode === 'story' ? 'Level' : 'Lvl'}
+                  </span>
+                </div>
+                <div className={styles.stat}>
+                  <span className={styles.statValue}>
+                    {state.gameMode === 'story'
+                      ? state.targetScore?.toLocaleString() || 0
+                      : state.highScore.toLocaleString()}
+                  </span>
+                  <span className={styles.statLabel}>
+                    {state.gameMode === 'story' ? 'Goal' : 'Best'}
+                  </span>
+                </div>
               </div>
-              <div className={styles.stat}>
-                <span className={styles.statValue}>
-                  {state.gameMode === 'story'
-                    ? state.targetScore?.toLocaleString() || 0
-                    : state.highScore.toLocaleString()}
-                </span>
-                <span className={styles.statLabel}>
-                  {state.gameMode === 'story' ? 'Goal' : 'Best'}
-                </span>
+              <div className={styles.scoreDisplay}>
+                {state.score.toLocaleString()}
               </div>
+              <div ref={gridRef} className={styles.gridWrapper}>
+                <Grid />
+              </div>
+              <PieceQueue />
             </div>
-            <div className={styles.scoreDisplay}>
-              {state.score.toLocaleString()}
-            </div>
-            <Grid />
-            <PieceQueue />
+            <PlaceParticles trigger={placeTrigger} gridRef={gridRef} />
             <ComboNotification comboInfo={state.lastComboInfo} />
             <LineClearEffect clearInfo={lineClearInfo} />
+            {/* Streak Indicator - floating popup at combo location */}
+            <StreakIndicator streak={state.streak} comboInfo={state.lastComboInfo} gridRef={gridRef} />
           </div>
 
           {/* Banner Ad at bottom of game */}
@@ -308,9 +439,6 @@ const GameBoard = () => {
           )}
 
           <LevelUpNotification level={state.level} timestamp={levelUpTimestamp} />
-
-          {/* Streak Indicator */}
-          <StreakIndicator streak={state.streak} />
 
           {/* Interstitial Ad - shows every 3 games */}
           <InterstitialAd

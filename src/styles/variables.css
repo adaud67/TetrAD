@@ -51,11 +51,12 @@
   --z-modal: 1000;
 }
 
-/* Responsive adjustments */
+/* Responsive adjustments - BIGGER grid for better engagement */
 @media (max-width: 768px) {
   :root {
-    --cell-size: 40px;
-    --grid-padding: 16px;
+    --cell-size: 44px;
+    --cell-gap: 3px;
+    --grid-padding: 14px;
     --spacing-md: 12px;
     --spacing-lg: 18px;
   }
@@ -63,9 +64,19 @@
 
 @media (max-width: 480px) {
   :root {
-    --cell-size: 35px;
-    --grid-padding: 12px;
+    --cell-size: 40px;
+    --cell-gap: 2px;
+    --grid-padding: 10px;
     --spacing-md: 10px;
     --spacing-lg: 16px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 380px) {
+  :root {
+    --cell-size: 36px;
+    --cell-gap: 2px;
+    --grid-padding: 8px;
   }
 }

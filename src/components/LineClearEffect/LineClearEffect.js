@@ -52,54 +52,50 @@ const LineClearEffect = ({ clearInfo }) => {
         colors = ['#00E5FF', '#00B8D4', '#84FFFF']; // Cyan
       }
 
-      // Add particles for cleared rows
+      // Add particles for cleared rows (reduced for performance - only every other cell)
       if (rows && rows.length > 0) {
         rows.forEach(row => {
-          // Create particles across the row
-          for (let col = 0; col < 8; col++) {
+          // Create particles at sparse intervals for performance
+          for (let col = 0; col < 8; col += 2) {
             const x = rect.left + paddingLeft + (col * cellPlusGap) + (cellSize / 2);
             const y = rect.top + paddingTop + (row * cellPlusGap) + (cellSize / 2);
 
-            // Add multiple particles per cell
-            for (let p = 0; p < 3; p++) {
-              particles.push({
-                id: particleId++,
-                x,
-                y,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                size: 4 + Math.random() * 6,
-                angle: Math.random() * Math.PI * 2,
-                distance: 30 + Math.random() * 50,
-                duration: 0.4 + Math.random() * 0.3,
-                delay: Math.random() * 0.15,
-              });
-            }
+            // Single particle per position for performance
+            particles.push({
+              id: particleId++,
+              x,
+              y,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              size: 5 + Math.random() * 5,
+              angle: Math.random() * Math.PI * 2,
+              distance: 25 + Math.random() * 35,
+              duration: 0.35,
+              delay: Math.random() * 0.1,
+            });
           }
         });
       }
 
-      // Add particles for cleared columns
+      // Add particles for cleared columns (reduced for performance)
       if (cols && cols.length > 0) {
         cols.forEach(col => {
-          // Create particles along the column
-          for (let row = 0; row < 8; row++) {
+          // Create particles at sparse intervals for performance
+          for (let row = 0; row < 8; row += 2) {
             const x = rect.left + paddingLeft + (col * cellPlusGap) + (cellSize / 2);
             const y = rect.top + paddingTop + (row * cellPlusGap) + (cellSize / 2);
 
-            // Add multiple particles per cell
-            for (let p = 0; p < 3; p++) {
-              particles.push({
-                id: particleId++,
-                x,
-                y,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                size: 4 + Math.random() * 6,
-                angle: Math.random() * Math.PI * 2,
-                distance: 30 + Math.random() * 50,
-                duration: 0.4 + Math.random() * 0.3,
-                delay: Math.random() * 0.15,
-              });
-            }
+            // Single particle per position for performance
+            particles.push({
+              id: particleId++,
+              x,
+              y,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              size: 5 + Math.random() * 5,
+              angle: Math.random() * Math.PI * 2,
+              distance: 25 + Math.random() * 35,
+              duration: 0.35,
+              delay: Math.random() * 0.1,
+            });
           }
         });
       }

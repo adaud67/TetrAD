@@ -15,6 +15,11 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		BATT001A2DB1000000000001 /* MultipeerSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BATT001B2DB1000000000001 /* MultipeerSessionManager.swift */; };
+		BATT001A2DB1000000000002 /* MultipeerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BATT001B2DB1000000000002 /* MultipeerPlugin.swift */; };
+		BATT001A2DB1000000000003 /* MultipeerPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = BATT001B2DB1000000000003 /* MultipeerPlugin.m */; };
+		BATT001A2DB1000000000004 /* DebugConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BATT001B2DB1000000000004 /* DebugConnectionView.swift */; };
+		BATT001A2DB1000000000005 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BATT001B2DB1000000000005 /* MainViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +33,11 @@
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		BATT001B2DB1000000000001 /* MultipeerSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerSessionManager.swift; sourceTree = "<group>"; };
+		BATT001B2DB1000000000002 /* MultipeerPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerPlugin.swift; sourceTree = "<group>"; };
+		BATT001B2DB1000000000003 /* MultipeerPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MultipeerPlugin.m; sourceTree = "<group>"; };
+		BATT001B2DB1000000000004 /* DebugConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugConnectionView.swift; sourceTree = "<group>"; };
+		BATT001B2DB1000000000005 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,6 +74,11 @@
 			children = (
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
+				BATT001B2DB1000000000001 /* MultipeerSessionManager.swift */,
+				BATT001B2DB1000000000002 /* MultipeerPlugin.swift */,
+				BATT001B2DB1000000000003 /* MultipeerPlugin.m */,
+				BATT001B2DB1000000000004 /* DebugConnectionView.swift */,
+				BATT001B2DB1000000000005 /* MainViewController.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -156,6 +171,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
+				BATT001A2DB1000000000001 /* MultipeerSessionManager.swift in Sources */,
+				BATT001A2DB1000000000002 /* MultipeerPlugin.swift in Sources */,
+				BATT001A2DB1000000000003 /* MultipeerPlugin.m in Sources */,
+				BATT001A2DB1000000000004 /* DebugConnectionView.swift in Sources */,
+				BATT001A2DB1000000000005 /* MainViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

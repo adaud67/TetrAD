@@ -7,15 +7,12 @@ export const triggerFeedback = (linesCleared, screenShakeFn = null) => {
 
   // Console logs for debugging/tracking
   if (linesCleared >= 2) {
-    console.log('🔥 COMBBOOO! 🔥', `${linesCleared} lines cleared!`);
   }
 
   if (linesCleared >= 4) {
-    console.log('⚡ MEGA COMBO! ⚡', `${linesCleared} lines cleared!`);
   }
 
   if (linesCleared >= 6) {
-    console.log('💥 LEGENDARY! 💥', `${linesCleared} lines cleared!`);
   }
 
   // Trigger screen shake if function provided
@@ -26,7 +23,6 @@ export const triggerFeedback = (linesCleared, screenShakeFn = null) => {
 
 // Trigger for perfect clear (entire board empty)
 export const triggerPerfectClear = () => {
-  console.log('✨ PERFECT CLEAR! ✨ Board completely cleared!');
   return {
     bonus: 5000,
     message: 'PERFECT CLEAR!',
@@ -37,11 +33,8 @@ export const triggerPerfectClear = () => {
 // Trigger for streak milestone
 export const triggerStreakMilestone = (streak) => {
   if (streak === 3) {
-    console.log('🔥 FIRE STREAK! 🔥', `${streak} consecutive clears!`);
   } else if (streak === 5) {
-    console.log('⚡ UNSTOPPABLE! ⚡', `${streak} consecutive clears!`);
   } else if (streak >= 10) {
-    console.log('👑 GODLIKE! 👑', `${streak} consecutive clears!`);
   }
 };
 

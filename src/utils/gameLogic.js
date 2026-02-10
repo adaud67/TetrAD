@@ -266,7 +266,18 @@ export const getValidPlacements = (grid, piece) => {
 
 // Check if any piece from the list can be placed anywhere on the grid
 export const anyPieceCanBePlaced = (grid, pieces) => {
+  // Safety check
+  if (!pieces || !Array.isArray(pieces) || pieces.length === 0) {
+    return true; // Assume game continues if no pieces to check
+  }
+  if (!grid) {
+    return true; // Empty grid means any piece can be placed
+  }
+
   for (const piece of pieces) {
+    // Skip invalid pieces
+    if (!piece || !piece.shape) continue;
+
     const validPlacements = getValidPlacements(grid, piece);
     if (validPlacements.length > 0) {
       return true;
@@ -277,6 +288,10 @@ export const anyPieceCanBePlaced = (grid, pieces) => {
 
 // Check if game is over (no pieces can be placed)
 export const isGameOver = (grid, pieces) => {
+  // Safety: if no valid pieces provided, game continues
+  if (!pieces || !Array.isArray(pieces) || pieces.length === 0) {
+    return false;
+  }
   return !anyPieceCanBePlaced(grid, pieces);
 };
 

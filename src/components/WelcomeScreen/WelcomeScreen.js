@@ -5,16 +5,18 @@ import styles from './WelcomeScreen.module.css';
 import ProfileButton from '../ProfileButton/ProfileButton';
 import DailyStreakBadge from '../DailyStreakBadge/DailyStreakBadge';
 import DailyChallenge from '../DailyChallenge/DailyChallenge';
+import { getStoryProgress } from '../../utils/localStorage';
 
 // Floating geometric shapes for animated background
 const FloatingShapes = () => {
-  const shapes = Array.from({ length: 12 }, (_, i) => ({
+  const shapes = Array.from({ length: 18 }, (_, i) => ({
     id: i,
-    size: 20 + Math.random() * 40,
+    size: 15 + Math.random() * 45,
     left: Math.random() * 100,
-    delay: Math.random() * 20,
-    duration: 15 + Math.random() * 20,
+    delay: Math.random() * 25,
+    duration: 12 + Math.random() * 18,
     rotation: Math.random() * 360,
+    opacity: 0.3 + Math.random() * 0.4,
   }));
 
   return (
@@ -30,6 +32,7 @@ const FloatingShapes = () => {
             animationDelay: `${shape.delay}s`,
             animationDuration: `${shape.duration}s`,
             transform: `rotate(${shape.rotation}deg)`,
+            opacity: shape.opacity,
           }}
         />
       ))}
@@ -37,17 +40,16 @@ const FloatingShapes = () => {
   );
 };
 
-const WelcomeScreen = ({ onStartGame, onStoryMode, onOpenProfile, onOpenDailyReward }) => {
+const WelcomeScreen = ({ onStartGame, onStoryMode, onBattleMode, onOpenProfile, onOpenDailyReward }) => {
+  // Get story progress for the progress bar
+  const storyProgress = getStoryProgress();
+  const currentLevel = storyProgress.currentLevel || 1;
+  const totalLevels = 30;
+  const storyPercent = Math.min(100, ((currentLevel - 1) / totalLevels) * 100);
   return (
     <div className={styles.overlay}>
       <FloatingShapes />
       <div className={styles.vignette} />
-
-      {/* Top bar with streak and profile */}
-      <div className={styles.topBar}>
-        <DailyStreakBadge onClick={onOpenDailyReward} />
-        <ProfileButton onClick={onOpenProfile} />
-      </div>
 
       <div className={styles.welcomeContainer}>
         <div className={styles.logoSection}>
@@ -66,12 +68,18 @@ const WelcomeScreen = ({ onStartGame, onStoryMode, onOpenProfile, onOpenDailyRew
 
         <div className={styles.gameModes}>
           <div className={styles.modeGrid}>
+            {/* Daily Challenge Card - Above game modes */}
+            <div className={styles.challengeWrapper}>
+              <DailyChallenge onStartGame={onStartGame} />
+            </div>
+
             {/* Classic Mode Card */}
             <button
               className={`${styles.modeButton} ${styles.classicMode}`}
               onClick={() => onStartGame('classic')}
             >
               <div className={styles.buttonShine} />
+              <div className={styles.shimmerOverlay} />
               <div className={styles.modeIconArea}>
                 <div className={styles.iconGlow} />
                 <span className={styles.modeIcon}>🧩</span>
@@ -85,7 +93,7 @@ const WelcomeScreen = ({ onStartGame, onStoryMode, onOpenProfile, onOpenDailyRew
                   <span className={styles.badgeStar}>★</span> Popular
                 </div>
               </div>
-              <div className={styles.playButton}>
+              <div className={`${styles.playButton} ${styles.playPulse}`}>
                 <span className={styles.playIcon}>▶</span>
               </div>
             </button>
@@ -96,6 +104,7 @@ const WelcomeScreen = ({ onStartGame, onStoryMode, onOpenProfile, onOpenDailyRew
               onClick={() => onStartGame('hard')}
             >
               <div className={styles.buttonShine} />
+              <div className={styles.shimmerOverlay} />
               <div className={styles.modeIconArea}>
                 <div className={styles.iconGlow} />
                 <span className={styles.modeIcon}>🔥</span>
@@ -105,11 +114,11 @@ const WelcomeScreen = ({ onStartGame, onStoryMode, onOpenProfile, onOpenDailyRew
                 <div className={styles.modeDescription}>
                   Pre-filled challenge
                 </div>
-                <div className={`${styles.modeBadge} ${styles.badgeHard}`}>
-                  <span className={styles.badgeStar}>⚡</span> Challenge
+                <div className={`${styles.modeBadge} ${styles.badgeNew}`}>
+                  <span className={styles.badgeStar}>✨</span> New
                 </div>
               </div>
-              <div className={styles.playButton}>
+              <div className={`${styles.playButton} ${styles.playPulse}`}>
                 <span className={styles.playIcon}>▶</span>
               </div>
             </button>
@@ -126,8 +135,17 @@ const WelcomeScreen = ({ onStartGame, onStoryMode, onOpenProfile, onOpenDailyRew
               </div>
               <div className={styles.modeContent}>
                 <div className={styles.modeName}>Story</div>
-                <div className={styles.modeDescription}>
-                  Complete all levels
+                {/* Progress bar instead of description */}
+                <div className={styles.storyProgress}>
+                  <div className={styles.storyProgressBar}>
+                    <div
+                      className={styles.storyProgressFill}
+                      style={{ width: `${storyPercent}%` }}
+                    />
+                  </div>
+                  <span className={styles.storyProgressText}>
+                    Level {currentLevel}/{totalLevels}
+                  </span>
                 </div>
                 <div className={`${styles.modeBadge} ${styles.badgeStory}`}>
                   <span className={styles.badgeStar}>🎯</span> Adventure
@@ -137,12 +155,38 @@ const WelcomeScreen = ({ onStartGame, onStoryMode, onOpenProfile, onOpenDailyRew
                 <span className={styles.playIcon}>▶</span>
               </div>
             </button>
-          </div>
-        </div>
 
-        {/* Daily Challenge Card */}
-        <div className={styles.challengeSection}>
-          <DailyChallenge onStartGame={onStartGame} />
+            {/* Battle Mode Card */}
+            <button
+              className={`${styles.modeButton} ${styles.battleMode}`}
+              onClick={onBattleMode}
+            >
+              <div className={styles.buttonShine} />
+              <div className={styles.shimmerOverlay} />
+              <div className={styles.modeIconArea}>
+                <div className={styles.iconGlow} />
+                <span className={styles.modeIcon}>⚔️</span>
+              </div>
+              <div className={styles.modeContent}>
+                <div className={styles.modeName}>Battle</div>
+                <div className={styles.modeDescription}>
+                  Local multiplayer
+                </div>
+                <div className={`${styles.modeBadge} ${styles.badgeBattle}`}>
+                  <span className={styles.badgeStar}>📡</span> Bluetooth
+                </div>
+              </div>
+              <div className={`${styles.playButton} ${styles.playPulse}`}>
+                <span className={styles.playIcon}>▶</span>
+              </div>
+            </button>
+
+            {/* Streak and Profile buttons side by side */}
+            <div className={styles.bottomBar}>
+              <DailyStreakBadge onClick={onOpenDailyReward} />
+              <ProfileButton onClick={onOpenProfile} />
+            </div>
+          </div>
         </div>
 
         <div className={styles.credits}>

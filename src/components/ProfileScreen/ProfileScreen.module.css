@@ -28,7 +28,8 @@
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 16px;
+  padding-top: calc(env(safe-area-inset-top, 50px) + 60px);
   padding-bottom: 40px;
 }
 
@@ -41,19 +42,20 @@
 }
 
 .backButton {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.2s ease;
   backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .backButton:hover {
@@ -70,28 +72,28 @@
 }
 
 .title {
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   margin: 0;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .headerSpacer {
-  width: 44px;
+  width: 48px;
 }
 
 /* Level Section */
 .levelSection {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 20px;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -100,29 +102,29 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 70px;
-  height: 70px;
+  width: 56px;
+  height: 56px;
   background: linear-gradient(135deg, #FFD93D 0%, #FF9F1C 100%);
-  border-radius: 18px;
+  border-radius: 14px;
   box-shadow:
-    0 6px 20px rgba(255, 159, 28, 0.4),
+    0 4px 15px rgba(255, 159, 28, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   flex-shrink: 0;
 }
 
 .levelNumber {
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   font-weight: 900;
   color: #000000;
   line-height: 1;
 }
 
 .levelLabel {
-  font-size: 0.6rem;
+  font-size: 0.5rem;
   font-weight: 700;
   color: rgba(0, 0, 0, 0.6);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 .xpBarContainer {
@@ -130,23 +132,23 @@
 }
 
 .xpBar {
-  height: 12px;
+  height: 10px;
   background: rgba(0, 0, 0, 0.3);
-  border-radius: 6px;
+  border-radius: 5px;
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .xpFill {
   height: 100%;
   background: linear-gradient(90deg, #00D9FF 0%, #00E676 100%);
-  border-radius: 6px;
+  border-radius: 5px;
   transition: width 0.5s ease-out;
-  box-shadow: 0 0 15px rgba(0, 230, 118, 0.5);
+  box-shadow: 0 0 12px rgba(0, 230, 118, 0.5);
 }
 
 .xpText {
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.7);
   text-align: right;
@@ -156,15 +158,15 @@
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .statCard {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
-  border-radius: 16px;
-  padding: 14px 8px;
+  border-radius: 12px;
+  padding: 10px 6px;
   text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.15);
   transition: transform 0.2s ease;
@@ -176,29 +178,29 @@
 
 .statValue {
   display: block;
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 800;
   color: #ffffff;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .statLabel {
   display: block;
-  font-size: 0.6rem;
+  font-size: 0.5rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.6);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
 }
 
 /* Streak Section */
 .streakSection {
   background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(247, 65, 143, 0.15) 100%);
   border: 1px solid rgba(255, 107, 53, 0.3);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 20px;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -215,12 +217,12 @@
 .streakHeader {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .fireIcon {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   animation: fireFlicker 0.5s ease-in-out infinite alternate;
 }
 
@@ -230,27 +232,27 @@
 }
 
 .streakTitle {
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: #ffffff;
   flex: 1;
 }
 
 .tapHint {
-  font-size: 0.7rem;
+  font-size: 0.6rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
 }
 
 .streakDots {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   justify-content: center;
 }
 
 .streakDot {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.15);
   border: 2px solid rgba(255, 255, 255, 0.3);
@@ -260,37 +262,37 @@
 .streakDot.filled {
   background: linear-gradient(135deg, #FF6B35 0%, #F7418F 100%);
   border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.5);
 }
 
 /* Achievements Section */
 .achievementsSection {
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 20px;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .achievementsHeader {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .achievementsTitle {
-  font-size: 0.8rem;
+  font-size: 0.65rem;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.6);
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
 }
 
 .categoryPills {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -301,12 +303,12 @@
 
 .categoryPill {
   flex-shrink: 0;
-  padding: 8px 14px;
-  border-radius: 20px;
+  padding: 6px 10px;
+  border-radius: 14px;
   border: none;
   background: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.7);
-  font-size: 0.75rem;
+  font-size: 0.6rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -320,44 +322,44 @@
 .categoryPill.active {
   background: linear-gradient(135deg, #00D9FF 0%, #0099FF 100%);
   color: #ffffff;
-  box-shadow: 0 4px 15px rgba(0, 153, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 153, 255, 0.4);
 }
 
 .achievementsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
 }
 
 /* High Scores Section */
 .highScoresSection {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .highScoreCard {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: 12px;
+  padding: 12px;
   text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .highScoreMode {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.55rem;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.5);
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
 }
 
 .highScoreValue {
   display: block;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   font-weight: 900;
   color: #ffffff;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
@@ -366,27 +368,33 @@
 /* Responsive */
 @media (max-width: 400px) {
   .container {
-    padding: 16px;
+    padding: 12px;
+    padding-top: calc(env(safe-area-inset-top, 50px) + 60px);
   }
 
   .statsGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .statValue {
-    font-size: 1.1rem;
+    font-size: 0.9rem;
   }
 
   .achievementsGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .levelSection {
-    flex-direction: column;
-    text-align: center;
+    flex-direction: row;
   }
 
   .xpText {
-    text-align: center;
+    text-align: right;
+  }
+
+  .backButton {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
   }
 }

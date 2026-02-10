@@ -1,30 +1,33 @@
-/* Cell styles */
+/* Cell styles - Premium blocks */
 
 .cell {
   width: var(--cell-size);
   height: var(--cell-size);
-  border: 1px solid var(--cell-border);
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
   transition: all var(--transition-fast);
   position: relative;
 }
 
 .empty {
-  background-color: var(--cell-empty);
-  /* Subtle dot pattern for lit grid effect */
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 8px 8px;
-  background-position: center;
+  /* Deep recessed empty cell look */
+  background: linear-gradient(145deg, rgba(25, 30, 50, 0.9) 0%, rgba(15, 20, 35, 0.95) 100%);
+  border: 1px solid rgba(60, 80, 120, 0.2);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
 }
 
 .filled {
-  /* Neon glow effect - glowing blocks */
+  /* Premium 3D block - simplified for performance */
   box-shadow:
-    inset 0 0 10px rgba(0, 0, 0, 0.3),
-    0 0 8px currentColor;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  animation: popIn 0.2s ease-out;
-  filter: brightness(1.1);
+    inset 0 -3px 6px rgba(0, 0, 0, 0.25),
+    inset 0 2px 3px rgba(255, 255, 255, 0.15),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-top-color: rgba(255, 255, 255, 0.4);
+  border-bottom-color: rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
 }
 
 /* Removed neonPulse animation for performance */
@@ -60,6 +63,19 @@
   background-color: rgba(255, 255, 0, 0.15) !important;
   border-color: rgba(255, 255, 0, 0.5) !important;
   box-shadow: 0 0 10px rgba(255, 255, 0, 0.4);
+}
+
+/* Ghost block preview - valid placement (no animation for performance) */
+.ghostValid {
+  opacity: 0.4 !important;
+  border: 2px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 0 6px rgba(100, 255, 100, 0.3) !important;
+}
+
+/* Ghost block preview - invalid placement */
+.ghostInvalid {
+  opacity: 0.25 !important;
+  border: 2px dashed rgba(255, 100, 100, 0.5) !important;
 }
 
 /* Removed nearMissGlow animation for performance */
